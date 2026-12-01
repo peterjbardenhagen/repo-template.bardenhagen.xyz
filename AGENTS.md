@@ -222,18 +222,17 @@ This template is versioned. See `CHANGELOG.md` for the current version and relea
 
 ## Available Skills
 
-The canonical skill set lives in `.agents/skills/` and is pinned there. Every supported agent folder (`.claude`, `.windsurf`, `.kiro`, `.roo` …) symlinks the same set. Add skills with `npx skills add <owner/repo@skill>`, and use one whenever it fits the task.
+The canonical skill set (19 skills) lives in `/agents/skills/` — the single canonical location. `.agents/skills/` remains as the legacy mirror pending a deletion pass; do not add new skills there. Add skills with `npx skills add <owner/repo@skill>`, and use one whenever it fits the task.
 
 | Area | Skills |
 |---|---|
 | Discover | `find-skills` |
-| Think before building | `grill-me`, `codebase-design`, `solution-architecture`, `enterprise-architecture` |
-| Build and verify | `tdd`, `code-review`, `vercel-react-best-practices`, `using-git-worktrees` |
-| Design and UX | `frontend-design`, `impeccable`, `design-taste-frontend`, `web-design-guidelines`, `ui-ux-pro-max`, `ux-copy`, `brand-guidelines-generator` |
-| Git and GitHub | `git-commit`, `git-flow-branch-creator`, `git-guardrails-claude-code`, `github-issues`, `create-github-*` (issues, PRs, workflow specs) |
-| Cloud AI | `microsoft-foundry` (see also `docs/cloud/enterprise-ai-platforms.md`) |
+| Build and verify | `code-review`, `vercel-react-best-practices`, `github-actions-security` |
+| Design and UX | `frontend-design`, `impeccable`, `design-taste-frontend`, `web-design-guidelines`, `ui-ux-pro-max`, `ux-copy` |
+| Git and GitHub | `git-commit`, `git-flow-branch-creator`, `github-issues`, `github-auto-merge`, `create-github-*` (issues, PRs, workflow specs) |
+| Deploy | `vercel-deploy`, `template-uplift` |
 
-Repo-specific skills: **template-uplift** (`.claude/skills/template-uplift/`) promotes an improvement back into this template; **github-cleanup**, **pr-auto-merge** and **vercel-deploy** live under `.kilo/skills/`.
+Repo-specific skills: **template-uplift** (`/agents/skills/template-uplift/`) promotes an improvement back into this template; **vercel-deploy** (`/agents/skills/vercel-deploy/`) deploys to Vercel with env switching; **github-auto-merge** (`/agents/skills/github-auto-merge/`) sweeps open PRs to merge. `github-cleanup` and `pr-auto-merge` are superseded by `github-auto-merge` and are not carried over. The security tranche is now included via `github-actions-security`.
 
 ## Agentic development practices (reviewed October 2026)
 
