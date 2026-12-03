@@ -687,8 +687,9 @@ Keep the repository tidy with the built-in cleanup skills and runbook.
 
 | Skill | Location | Trigger |
 |-------|----------|---------|
-| `github-cleanup` | `.kilo/skills/github-cleanup/` | "clean up this repo", "merge legacy branches", "tidy branches" |
-| `pr-auto-merge` | `.kilo/skills/pr-auto-merge/` | "auto-merge PRs", "resolve conflicts and merge" |
+| `github-auto-merge` | `/agents/skills/github-auto-merge/` | "auto-merge PRs", "resolve conflicts and merge" |
+
+`github-cleanup` and `pr-auto-merge` are superseded by `github-auto-merge` and are not carried over. All 19 curated skills live in `/agents/skills/` (see `agents/skills/README.md`); the old `.agents/skills/` location is a legacy mirror pending a deletion pass.
 
 ### Cleanup Checklist
 
