@@ -8,7 +8,8 @@ All agents and IDE integrations should load the relevant `SKILL.md` from here. D
 
 | Skill | Trigger / outcome |
 |---|---|
-| [Agentic engineering](agentic-engineering/SKILL.md) | Govern multi-agent delivery, MCP, evaluation, budgets and approvals |\n| [Azure architecture](azure-architecture/SKILL.md) | Design and review secure, resilient, governed Azure workloads |
+| [Agentic engineering](agentic-engineering/SKILL.md) | Govern multi-agent delivery, MCP, evaluation, budgets and approvals |
+| [Azure architecture](azure-architecture/SKILL.md) | Design and review secure, resilient, governed Azure workloads |
 | [Azure SQL](azure-sql/SKILL.md) | Design, migrate, secure and operate Azure SQL data platforms |
 | [.NET engineering](dotnet/SKILL.md) | Build and maintain modern C#/.NET applications |
 | [Python engineering](python/SKILL.md) | Build, package, test and operate Python services and automation |
