@@ -60,6 +60,42 @@ The template is deliberately adaptable: select the controls and platform service
 
 </div>
 
+## A coherent engineering system
+
+The template combines a small, durable repository contract with task-specific skills, current vendor documentation and deterministic delivery checks. Keep the reusable baseline generic; add project-specific architecture and controls only where the workload needs them.
+
+<div class="grid cards" markdown>
+
+-   **Canonical skills**
+
+    ---
+
+    One maintained library for Azure architecture, .NET, Python, coding, testing, GitHub, diagramming and UI/UX.
+
+    [Browse the skill catalogue](agentic/skills-catalogue.md)
+
+-   **Current technical documentation**
+
+    ---
+
+    Resolve and query version-matched Context7 documentation before implementation; keep repository policy in the canonical skills.
+
+    [Context7 engineering guide](agentic/context7.md)
+
+-   **Architecture and diagrams**
+
+    ---
+
+    Use Mermaid for rendered, version-controlled engineering flows; Excalidraw for editable conceptual diagrams; Figma for polished design-system work.
+
+    [Diagramming standard](agentic/diagramming-standard.md)
+
+</div>
+
+## Read the rendered documentation
+
+Use the published documentation site for navigable HTML pages: [Open the documentation home](https://repo-template.bardenhagen.xyz/). Source Markdown remains available in the GitHub repository for review and contribution.
+
 ## Make this your repository template
 
 Create a new repository from this template, then give the setup prompt below to your preferred coding agent. The agent must inspect the target repository before changing it and tailor the standards to the actual workload.

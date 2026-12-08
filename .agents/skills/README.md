@@ -1,13 +1,17 @@
-# External agent skill packages
+# Legacy and third-party agent skill packages
 
-First-party repository skills and policy live only in [agents/skills/](../../agents/skills/README.md).
+The first-party skills and repository policy have one canonical source: [`agents/skills/`](../../agents/skills/README.md). Add or update first-party skills there only.
 
-This directory contains optional third-party skill packages and supporting references/scripts. It is not a second source of truth for first-party rules. Treat packages here and their mirrored copies under provider folders (.claude, .kilo, .augment, .hermes, etc.) as external dependencies:
+This directory is retained for compatibility while consumers are migrated. It is a mixed legacy area and may contain older first-party copies as well as third-party skill packages. Treat every folder here as non-authoritative until classified.
 
-- Verify author, upstream repository, version, licence and provenance.
-- Inspect scripts, install steps, network access, credentials and requested permissions.
-- Review instructions for destructive operations, self-approval, bypassing branch protection, global installs and production deployment.
-- Do not run a package just because it is present. Load only the package needed for the current task.
-- If external guidance conflicts with AGENTS.md or agents/skills/, follow the canonical first-party rules.
+## Rules
 
-High-risk packages such as auto-merge, bulk-cleanup or production-deploy skills must not be run without explicit, scoped human approval. Never accept blind conflict resolution or disabling protections.
+- If a skill has a canonical counterpart under `agents/skills/`, use that version. Do not edit or extend the legacy copy.
+- Do not create new first-party skills here.
+- Do not assume every package is first-party or safe merely because it is checked in.
+- Before enabling a third-party package, verify author, upstream repository, version, licence, provenance, scripts, dependencies, network access, credentials and requested permissions.
+- Review instructions for destructive operations, self-approval, branch-protection bypasses, global installs and production deployment.
+- Load only the package needed for the task. Repository policy in `AGENTS.md` and `agents/skills/` always takes precedence.
+- Remove or relocate a legacy copy only after checking all agent-client references and preserving any unique, reviewed third-party content.
+
+Context7 retrieves current technical documentation; it does not replace the canonical repository skills, security policy, tests or human approval. See [`agents/skills/context7/`](../../agents/skills/context7/SKILL.md).

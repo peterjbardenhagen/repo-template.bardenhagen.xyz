@@ -4,7 +4,7 @@
 
 **Maintainer:** [Peter Bardenhagen — profile](https://peter.bardenhagen.xyz/) · [LinkedIn](https://au.linkedin.com/in/peterbardenhagen)
 
-**Use this template:** [Create a repository and copy the agent prompt](https://repo-template.bardenhagen.xyz/engineering/make-this-your-repo-template/)
+**Documentation:** [Open the rendered documentation site](https://repo-template.bardenhagen.xyz/) · **Use this template:** [Create a repository and copy the agent prompt](https://repo-template.bardenhagen.xyz/engineering/make-this-your-repo-template/)
 
 ## Start here
 
@@ -688,7 +688,7 @@ bash scripts/propagate-template.sh /path/to/downstream-repo
 
 ## 9. GitHub Repository Hygiene
 
-Repository cleanup is audit-first and non-destructive. First-party skills are centralised under `agents/skills/`.
+Repository cleanup is audit-first and non-destructive. First-party skills are centralised under `agents/skills/`; Context7 is the technical documentation retrieval layer, not a competing policy library.
 
 ### Canonical skills
 
@@ -698,7 +698,7 @@ Repository cleanup is audit-first and non-destructive. First-party skills are ce
 | `github-auto-merge` | `agents/skills/github-auto-merge/SKILL.md` | Sweep open PRs: verify, approve where allowed, merge, clean up landed branches |
 | `template-uplift` | `agents/skills/template-uplift/SKILL.md` | Promote a reusable improvement into this template |
 
-The legacy `.kilo/skills/github-cleanup` and `pr-auto-merge` are superseded: the canonical tree now carries a new audit-first `github-cleanup` skill and the `github-auto-merge` sweep skill. All 32 curated skills live in `/agents/skills/` (see `agents/skills/README.md`); the old `.agents/skills/` location is a legacy mirror pending a deletion pass.
+The legacy `.kilo/skills/github-cleanup` and `pr-auto-merge` are superseded: the canonical tree now carries a new audit-first `github-cleanup` skill and the `github-auto-merge` sweep skill. All 33 curated skills live in `/agents/skills/` (see `agents/skills/README.md`); the old `.agents/skills/` location is a legacy mirror pending a deletion pass.
 
 ### Safe cleanup checklist
 

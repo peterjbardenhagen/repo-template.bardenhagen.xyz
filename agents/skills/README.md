@@ -17,18 +17,16 @@ three problems:
 3. Repo-specific skills (`template-uplift`, `vercel-deploy`) were copied,
    not symlinked, into individual agent folders and drifted.
 
-This directory replaces that layout. `.agents/skills/` remains as the legacy
-mirror pending a deletion pass, along with the unused agent folders and
-dangling symlinks — removing them is a separate change, not part of the
-consolidation.
+This directory replaces that layout. `.agents/skills/` is a mixed legacy compatibility area: it still contains older first-party copies as well as separately sourced third-party skill packages. Do not add new first-party skills there. Do not delete the directory wholesale until every agent-client reference and third-party dependency has been inventoried; remove obsolete first-party copies only through a reviewed migration.
 
 ## Skill catalogue
 
-32 skills. New skills go in `/agents/skills/<skill>/` with a top-level `SKILL.md`.
+33 skills. New skills go in `/agents/skills/<skill>/` with a top-level `SKILL.md`.
 
 | Skill | Trigger / outcome |
 |---|---|
 | [Agentic engineering](agentic-engineering/SKILL.md) | Govern multi-agent delivery, MCP, evaluation, budgets and approvals |
+| [Context7 documentation](context7/SKILL.md) | Retrieve current, version-matched technical documentation before implementation |
 | [Azure architecture](azure-architecture/SKILL.md) | Design and review secure, resilient, governed Azure workloads |
 | [Azure SQL](azure-sql/SKILL.md) | Design, migrate, secure and operate Azure SQL data platforms |
 | [Code review](code-review/SKILL.md) | Review a change or PR for correctness, quality and risk |
@@ -79,6 +77,8 @@ consolidation.
   instead (see the catalogue above).
 
 ## One source of current technical truth: Context7
+
+The repeatable Context7 workflow is captured in [the Context7 skill](context7/SKILL.md) and the [Context7 engineering guide](../../docs/agentic/context7.md).
 
 Use Context7 as the first documentation retrieval layer before writing code, configuration or commands that depend on a library, framework, SDK, API, CLI or cloud service.
 
