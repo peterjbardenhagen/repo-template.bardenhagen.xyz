@@ -1,6 +1,6 @@
 ---
 title: Canonical agent skills
-description: One maintained library of reusable engineering skills for Azure, .NET, Python, Supabase, GitHub, coding, testing, diagramming and UI/UX, plus code review, frontend design, git workflow, GitHub workflows, Vercel and web design guidance.
+description: One maintained library of reusable engineering skills for Azure, .NET, Python, Supabase, GitHub, coding, agent evaluation, regression testing, diagramming and UI/UX, plus code review, git workflow, Vercel and web design guidance.
 status: active
 last_updated: 2026-12-08
 owner: repository-maintainers
@@ -24,7 +24,7 @@ The repository's first-party skills live in one place: [`agents/skills/`](https:
 | Supabase | [Supabase engineering](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/agents/skills/supabase/SKILL.md) |
 | GitHub | [GitHub Personal and Enterprise](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/agents/skills/github/SKILL.md) |
 | Coding | [Coding and code review](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/agents/skills/coding/SKILL.md) |
-| Testing | [Testing and quality](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/agents/skills/testing/SKILL.md) |
+| Testing | [Testing and quality](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/agents/skills/testing/SKILL.md) — risk-based testing, agent evaluation, regression suites and independent verification |
 | Diagramming | [Mermaid, Excalidraw and Figma](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/agents/skills/diagramming/SKILL.md) |
 | UI/UX | [UI/UX engineering](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/agents/skills/ui-ux/SKILL.md) |
 | Code review | [Code review](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/agents/skills/code-review/SKILL.md) | Review a change or PR for correctness, quality and risk |

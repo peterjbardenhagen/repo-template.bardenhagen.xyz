@@ -3,6 +3,10 @@
 ## [Unreleased]
 
 ### Added
+- Add eval-driven agent capability and regression testing guidance, including multiple grader types, pass@k/pass^k reliability, sandbox/production parity and safeguards against agent self-review blind spots.
+
+
+### Added
 - Publish documentation as rendered HTML with directory URLs, canonical metadata, sitemap and robots.txt.
 - Add a static-site container build, source revision dates, responsive UI styling and strict rendered-link checks.
 - Add documentation-site SEO, accessibility, performance and release-quality standards.
