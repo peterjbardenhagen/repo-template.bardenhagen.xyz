@@ -428,7 +428,7 @@ This template integrates with orchestration platforms or kanban boards:
 │   │   ├── devops.md
 │   │   ├── ux.md
 │   │   └── analyst.md
-│   ├── skills/                  # Repeatable Claude Code skills
+│   ├── skills/                  # Thin adapters; first-party skills live in agents/skills/
 │   │   ├── template-uplift/     # Promote fixes back into the template
 │   │   └── ponytail/            # YAGNI-first prompt injection
 │   └── settings.json            # Permission defaults
@@ -686,72 +686,27 @@ bash scripts/propagate-template.sh /path/to/downstream-repo
 
 ---
 
-## 9. GitHub Repo Hygiene
+## 9. GitHub Repository Hygiene
 
-Keep the repository tidy with the built-in cleanup skills and runbook.
+Repository cleanup is audit-first and non-destructive. First-party skills are centralised under `agents/skills/`.
 
-### Built-in Skills
+### Canonical skills
 
 | Skill | Location | Trigger |
-|-------|----------|---------|
-| `github-cleanup` | `.kilo/skills/github-cleanup/` | "clean up this repo", "merge legacy branches", "tidy branches" |
-| `pr-auto-merge` | `.kilo/skills/pr-auto-merge/` | "auto-merge PRs", "resolve conflicts and merge" |
+|---|---|---|
+| `github-cleanup` | `agents/skills/github-cleanup/SKILL.md` | Audit branch hygiene, rulesets, stale resources and propose safe cleanup |
+| `template-uplift` | `agents/skills/template-uplift/SKILL.md` | Promote a reusable improvement into this template |
 
-### Cleanup Checklist
+### Safe cleanup checklist
 
-Run this checklist at the start of any session or on a schedule:
+1. Inspect the configured default branch, rulesets, protected branches, open PRs, releases and deployments.
+2. Inventory legacy and stale branches; check unique commits, open PR dependencies and deployment references.
+3. Classify candidates as protected, active, PR-linked, merged-and-stale, unmerged or unknown.
+4. Prepare a proposed action list with exact refs, SHAs, dependencies and recovery plan.
+5. Obtain explicit approval before renaming branches, merging, deleting refs, closing issues/PRs or changing repository settings.
+6. Perform one approved change at a time, preserve a backup ref and verify after each operation.
 
-1. **Ensure `main` is the default branch**
-   ```bash
-   gh repo view --json defaultBranchRef --jq '.defaultBranchRef.name'
-   ```
-   If it is not `main`, rename it:
-   ```bash
-   git branch -m <OLD> main
-   git push origin main
-   gh repo edit --default-branch main
-   git push origin --delete <OLD>
-   ```
-
-2. **Merge legacy branches into `main`**
-   ```bash
-   git ls-remote --heads origin | awk '{print $2}' | grep -Ei 'refs/heads/(master|Master|Mai)$'
-   ```
-   For each legacy branch:
-   ```bash
-   git checkout main && git pull origin main
-   git merge origin/<LEGACY> --no-commit --no-ff
-   git add -A && git commit -m "Merge <LEGACY> into main"
-   git push origin main
-   git push origin --delete <LEGACY>
-   ```
-
-3. **Delete stale merged branches**
-   ```bash
-   git branch -r --merged main | grep -vE 'origin/(main|HEAD)' | sed 's/origin\///' | xargs -I{} git push origin --delete {}
-   ```
-
-4. **Close stale issues and PRs**
-   ```bash
-   gh issue list --state open --label stale --limit 50
-   gh pr list --state open --label stale --limit 50
-   ```
-   Review and close anything that has gone quiet.
-
-5. **Verify the repo is clean**
-   ```bash
-   git status -sb
-   git stash list
-   git worktree list
-   ```
-
-### Automation
-
-- `scripts/commit-and-clean.sh` — lint, test, commit, and tidy in one step.
-- `CLEANUP.md` — project-specific cleanup runbook with repo inventory and progress.
-
----
-
+**Never** self-approve or auto-merge PRs, blindly accept one side of a conflict, disable branch protection, force-push, or delete branches based only on age. If the state is ambiguous, stop and report it.
 
 ## 10. GitHub Recommendations
 
