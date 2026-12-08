@@ -117,39 +117,43 @@ A clean, adaptable GitHub starter for teams building secure, enterprise-grade so
 
 </div>
 
-## Designed to stay adaptable
+## A coherent engineering system
 
-This template deliberately separates shared engineering policy from project-specific architecture. Start with the controls that matter to your workload, keep the rest optional, and document why a choice applies.
-
-- **Agent-neutral:** use Codex, Copilot, Cursor, OpenCode, Aider, Claude Code or another compatible tool through the shared repository contract.
-- **One canonical policy:** AGENTS.md routes agents to maintained standards and skills; provider-specific files should remain thin adapters.
-- **Human accountability:** agents can prepare and verify work, but people own risk acceptance, approvals and production decisions.
-- **Evidence over claims:** tests, security checks, deployment state and operational readiness must be demonstrated, not assumed.
-- **Two-way improvement:** generalisable fixes can flow from the template into projects and from projects back into the template after review.
-
-[Read the repository architecture](architecture.md) · [Explore the canonical agent skills](agentic/skills-catalogue.md) · [Review architecture decisions](decisions/README.md)
-
-## Contribute and improve the template
-
-Contributions from developers and AI agents are welcome. Open an issue before substantial changes, work on a focused branch, follow Conventional Commits, update relevant documentation and tests, and submit a pull request for review.
+The template combines a small, durable repository contract with task-specific skills, current vendor documentation and deterministic delivery checks. Keep the reusable baseline generic; add project-specific architecture and controls only where the workload needs them.
 
 <div class="grid cards" markdown>
 
--   :material-lightbulb-on-outline:{ .lg .middle } **Suggest an improvement**
+-   **Canonical skills**
 
     ---
 
-    Report a bug, request a capability or propose a reusable template uplift.
+    One maintained library for Azure architecture, .NET, Python, coding, testing, GitHub, diagramming and UI/UX.
 
-    [Open a GitHub issue](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/issues/new)
+    [Browse the skill catalogue](agentic/skills-catalogue.md)
 
--   :material-source-pull:{ .lg .middle } **Contribute a change**
+-   **Current technical documentation**
 
     ---
 
-    Read the contribution process, branch conventions, review expectations and validation checklist.
+    Resolve and query version-matched Context7 documentation before implementation; keep repository policy in the canonical skills.
 
-    [Read CONTRIBUTING.md](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/CONTRIBUTING.md)
+    [Context7 engineering guide](agentic/context7.md)
+
+-   **Architecture and diagrams**
+
+    ---
+
+    Use Mermaid for rendered, version-controlled engineering flows; Excalidraw for editable conceptual diagrams; Figma for polished design-system work.
+
+    [Diagramming standard](agentic/diagramming-standard.md)
+
+</div>
+
+## Read the rendered documentation
+
+Use the published documentation site for navigable HTML pages: [Open the documentation home](https://repo-template.bardenhagen.xyz/). Source Markdown remains available in the GitHub repository for review and contribution.
+
+## Make this your repository template
 
 -   :material-shield-lock-outline:{ .lg .middle } **Report a security issue**
 

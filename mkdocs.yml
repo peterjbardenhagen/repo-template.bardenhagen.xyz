@@ -30,6 +30,7 @@ theme:
     - search.highlight
     - content.action.edit
     - content.code.copy
+    - content.tabs.link
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
@@ -60,6 +61,8 @@ markdown_extensions:
   - admonition
   - attr_list
   - def_list
+  - footnotes
+  - md_in_html
   - md_in_html
   - meta
   - tables
@@ -73,6 +76,11 @@ markdown_extensions:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
 
 plugins:
   - search
@@ -108,6 +116,7 @@ nav:
       - Project capabilities: project/capabilities.md
   - Agentic SDLC:
       - Practices and governance: agentic/agentic-engineering-practices.md
+      - Context7 documentation: agentic/context7.md
       - Ways of working: agentic/ways-of-working.md
       - Agentic SDLC: agentic/sdlc.md
       - End-to-end delivery: agentic/e2e-sdlc.md

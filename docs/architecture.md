@@ -68,3 +68,28 @@ flowchart TB
 ## Project-specific architecture
 
 When adopting this template, document the real system's components, deployment topology, data classification, identity boundaries, integrations, availability requirements, observability and recovery design here or in a linked architecture document. See the [architecture guide](engineering/architecture.md) and [ADR index](decisions/README.md).
+
+## Two-way template and product lifecycle
+
+The template is a reusable baseline, not a frozen parent repository. A consuming product should adopt generic controls and tailor its implementation. Proven improvements should flow back only after they have been made product-neutral, reviewed and tested. This is the mechanism for taking the best of both worlds without leaking client- or product-specific assumptions into the template.
+
+```mermaid
+flowchart LR
+    Template[Reusable template: standards, skills, CI, docs] --> Adopt[Project adoption] 
+    Adopt --> Product[Product implementation: domain, UX, runtime, operations]
+    Product --> Evidence[Observed outcomes<br/>defects, delivery patterns, scale]
+    Evidence --> Candidate[Reusable improvement candidate]
+    Candidate --> Review[Genericity, security and value review]
+    Review -->|Approved| TemplatePR[Template pull request]
+    Review -->|Product-specific| Product
+    TemplatePR --> Release[Versioned template release]
+    Release --> Adopt
+```
+
+### Promotion rules
+
+- Keep product names, tenant identifiers, customer workflows, secrets and deployment assumptions out of the generic baseline.
+- Promote a pattern only when it is reusable, documented, independently reviewed and supported by tests or operational evidence.
+- Keep product-specific extensions in the consuming repository; link to the upstream standard rather than copying it.
+- Use an explicit template version and migration notes for downstream adoption. Avoid blind file overwrites: compare changes, preserve local intent and validate the resulting project.
+- Context7 informs current implementation details; the template's canonical skills and architecture decisions remain the authority for repository policy.
