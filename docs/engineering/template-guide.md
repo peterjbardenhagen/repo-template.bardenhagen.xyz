@@ -1,3 +1,8 @@
+---
+title: Repository template guide
+description: How to adopt, configure and operate the reusable engineering repository template.
+---
+
 # Template guide
 
 ## Getting started
