@@ -1,6 +1,9 @@
 ---
 title: Canonical agent skills
-description: One maintained library of reusable skills for Azure, .NET, Python, Supabase, GitHub, coding, testing, diagramming, UI/UX and engineering standards.
+description: One maintained library of reusable engineering skills for Azure, .NET, Python, Supabase, GitHub, coding, testing, diagramming and UI/UX.
+status: active
+last_updated: 2026-12-08
+owner: repository-maintainers
 ---
 
 # Canonical agent skills
