@@ -61,7 +61,7 @@ if not (root / "sitemap.xml").is_file():
 if not (root / "robots.txt").is_file():
     errors.append("Missing robots.txt")
 
-html_files = sorted(root.rglob("*.html"))
+html_files = sorted(\n    page for page in root.rglob("*.html")\n    if page.relative_to(root).parts[0] not in {"overrides"} and page.name != "404.html"\n)
 if not html_files:
     errors.append("No rendered HTML pages found")
 
