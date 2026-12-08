@@ -1,6 +1,9 @@
 ---
 title: Agentic software development lifecycle
 description: A secure, evidence-driven lifecycle for planning, building, evaluating, reviewing and releasing software with AI agents.
+status: active
+last_updated: 2026-12-08
+owner: repository-maintainers
 ---
 
 # Agentic Software Development Lifecycle
