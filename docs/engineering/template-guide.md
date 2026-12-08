@@ -1,6 +1,9 @@
 ---
 title: Repository template guide
 description: How to adopt, configure and operate the reusable engineering repository template.
+status: active
+last_updated: 2026-12-08
+owner: repository-maintainers
 ---
 
 # Template guide
