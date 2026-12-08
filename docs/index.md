@@ -1,5 +1,6 @@
 ---
-title: Documentation
+title: Enterprise engineering documentation
+description: Azure, Azure SQL, GitHub Enterprise, Supabase and governed agentic engineering standards.
 ---
 
 # Repo Template Documentation
