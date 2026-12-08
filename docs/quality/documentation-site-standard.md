@@ -1,6 +1,9 @@
 ---
 title: Documentation website standard
 description: Standards for rendered HTML documentation, public URLs, SEO, sitemap, accessibility, performance and quality gates.
+status: active
+last_updated: 2026-12-08
+owner: repository-maintainers
 ---
 
 # Documentation website standard
