@@ -3,6 +3,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
+import os
 import sys
 
 root = Path(sys.argv[1] if len(sys.argv) > 1 else "site").resolve()
@@ -129,8 +130,9 @@ for expected in ("engineering/template-guide/index.html", "agentic/sdlc/index.ht
         errors.append(f"Missing expected rendered route: {expected}")
     else:
         html = target.read_text(encoding="utf-8")
-        if 'class="page-freshness"' not in html:
-            errors.append(f"Missing latest source modification date: {expected}")
+        freshness_label = 'Last updated' if os.environ.get('REQUIRE_GIT_DATES', 'false').lower() == 'true' else 'Last reviewed'
+        if freshness_label not in html:
+            errors.append(f"Missing documentation freshness label ({freshness_label}): {expected}")
 
 required_metadata_pages = (
     "agentic/agentic-engineering-practices.md",
