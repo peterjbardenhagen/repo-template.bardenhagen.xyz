@@ -1,6 +1,9 @@
 ---
 title: Enterprise engineering documentation
 description: Azure, Azure SQL, GitHub Enterprise, Supabase and governed agentic engineering standards.
+status: active
+last_updated: 2026-12-08
+owner: repository-maintainers
 ---
 
 # Repo Template Documentation
