@@ -1,3 +1,11 @@
+---
+title: Agent tooling and reusable skills
+description: Framework-agnostic agent instructions, canonical skills, Context7 documentation retrieval and MCP security.
+status: active
+last_updated: 2026-12-08
+owner: repository-maintainers
+---
+
 # Agent tooling and reusable skills
 
 This template is agent-framework agnostic. `AGENTS.md` is the shared operating contract; [`agents/skills/`](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/tree/main/agents/skills) is the single source of truth for first-party skills.
