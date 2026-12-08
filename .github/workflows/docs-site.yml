@@ -19,11 +19,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Checkout
+      - name: Checkout full history for accurate page revision dates
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
-      - name: Build production image (includes strict MkDocs and link validation)
+      - name: Build production image (strict docs, links and Mermaid syntax)
         run: docker build --pull --tag repo-template-docs:test .
       - name: Start site
         run: docker run --detach --rm --name repo-template-docs -p 127.0.0.1:8080:3000 repo-template-docs:test
@@ -39,6 +40,8 @@ jobs:
           grep -q '<html' /tmp/home.html
           curl --fail --silent --show-error http://127.0.0.1:8080/engineering/template-guide/ > /tmp/template-guide.html
           curl --fail --silent --show-error http://127.0.0.1:8080/agentic/sdlc/ > /tmp/sdlc.html
+          grep -q 'Last updated' /tmp/template-guide.html
+          grep -q 'Last updated' /tmp/sdlc.html
           curl --fail --silent --show-error http://127.0.0.1:8080/sitemap.xml | grep -q 'https://repo-template.bardenhagen.xyz/'
           curl --fail --silent --show-error http://127.0.0.1:8080/robots.txt | grep -q 'Sitemap:'
           test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8080/engineering/template-guide.md)" = "308"
