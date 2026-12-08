@@ -1,6 +1,9 @@
 ---
 title: Diagramming standard
 description: How to select and publish Mermaid, Excalidraw and Figma diagrams for architecture, engineering and product design.
+status: active
+last_updated: 2026-12-08
+owner: repository-maintainers
 ---
 
 # Diagramming standard
