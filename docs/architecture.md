@@ -75,8 +75,8 @@ The template is a reusable baseline, not a frozen parent repository. A consuming
 
 ```mermaid
 flowchart LR
-    Template[Reusable template<br/>standards, skills, CI, docs] --> Adopt[Project adoption] 
-    Adopt --> Product[Product implementation<br/>domain, UX, runtime, operations]
+    Template[Reusable template: standards, skills, CI, docs] --> Adopt[Project adoption] 
+    Adopt --> Product[Product implementation: domain, UX, runtime, operations]
     Product --> Evidence[Observed outcomes<br/>defects, delivery patterns, scale]
     Evidence --> Candidate[Reusable improvement candidate]
     Candidate --> Review[Genericity, security and value review]
