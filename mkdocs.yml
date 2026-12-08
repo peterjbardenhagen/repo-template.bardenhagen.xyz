@@ -9,6 +9,7 @@ docs_dir: docs
 site_dir: site
 use_directory_urls: true
 strict: true
+exclude_docs: |\n  status/blockers.md\n  status/handoff.md
 
 theme:
   name: material
@@ -106,6 +107,7 @@ nav:
       - Azure SQL: data/azure-sql-engineering-standard.md
       - Supabase: data/supabase-engineering-standard.md
       - Local LLM platforms: cloud/local-llm-platforms.md
+      - Enterprise AI platforms: cloud/enterprise-ai-platforms.md
       - Vercel, Node.js and AI Gateway: cloud/vercel-nodejs-ai-gateway.md
   - GitHub:
       - Personal and Enterprise: engineering/github-personal-and-enterprise.md
@@ -113,6 +115,7 @@ nav:
       - GitHub settings and features: engineering/github-settings-and-features.md
       - GitHub Actions best practices: engineering/github-actions-best-practices.md
       - GitHub standards: engineering/github-standards.md
+      - GitHub recommendations: engineering/github-recommendations-2026.md
       - Git workflow: engineering/git-workflow.md
   - Engineering:
       - Template adoption: engineering/using-the-template.md
@@ -135,6 +138,11 @@ nav:
       - Incident response: security/incident-response.md
       - Supply chain: security/supply-chain.md
       - Vercel OIDC: security/vercel-oidc.md
+  - Product experience:
+      - Brand guidelines: marketing/brand-guidelines.md
+      - Website standards: marketing/standards.md
+      - Marketing website template: marketing/template.md
+      - Website polishing checklist: website-polishing-standards.md
   - Quality:
       - Accessibility: quality/accessibility.md
       - SEO: quality/seo.md
