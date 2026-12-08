@@ -127,7 +127,15 @@ This template is designed for AI coding agents. If you are an agent:
    any workflow files.
 5. Update `CHANGELOG.md` with every significant change.
 
+## Maintainer contact
+
+This template is maintained by **Peter Bardenhagen**.
+
+- Website: https://peter.bardenhagen.xyz/
+- LinkedIn: https://au.linkedin.com/in/peterbardenhagen
+- GitHub: https://github.com/peterjbardenhagen
+- Email: [peter@bardenhagen.xyz](mailto:peter@bardenhagen.xyz)
+
 ## Questions?
 
-Open an issue or reach out to the maintainer at
-[peterjbardenhagen](https://github.com/peterjbardenhagen).
+For project questions and feature requests, [open a GitHub discussion](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/discussions) or [create an issue](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/issues/new). For security vulnerabilities, follow [SECURITY.md](SECURITY.md) and do not post details publicly.

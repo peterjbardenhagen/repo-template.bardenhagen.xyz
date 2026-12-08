@@ -12,7 +12,7 @@
 If you discover a security vulnerability in this repository or any of its downstream projects, please report it responsibly:
 
 1. **Do not** open a public issue for security vulnerabilities.
-2. Email the maintainer directly or use GitHub's private vulnerability reporting feature.
+2. Email the maintainer at [peter@bardenhagen.xyz](mailto:peter@bardenhagen.xyz) or use GitHub's private vulnerability reporting feature.
 3. Include as much detail as possible: the affected file/component, steps to reproduce, potential impact, and suggested remediation.
 
 We will acknowledge receipt within 72 hours and provide a detailed response within 7 days.

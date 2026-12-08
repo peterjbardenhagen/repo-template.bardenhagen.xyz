@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Fixed
+- Fix homepage Markdown inside HTML card containers by enabling the md_in_html extension.
+- Enable Material icon shortcodes used in documentation cards.
+- Refresh responsive documentation styling, navigation grouping, light/dark palette and maintainer/contribution paths.
+
+
 ### Added
 - Publish documentation as rendered HTML with directory URLs, canonical metadata, sitemap and robots.txt.
 - Add a static-site container build, source revision dates, responsive UI styling and strict rendered-link checks.
