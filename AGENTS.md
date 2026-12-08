@@ -116,7 +116,7 @@ or checklist that is faster to scan than the bug it prevents is to debug.
 **State lives in files, not in model memory.** Agents MUST use progressive disclosure to avoid loading the entire repository into context:
 
 1. **Session start** — Load only `AGENTS.md`, `docs/status/handoff.md`, and the phase index (`docs/agentic/sdlc.md`).
-2. **Task start** — Load the relevant skill or role file (`rules/01-architect.md`, etc.) only when that role is active.
+2. **Task start** — Load the relevant canonical domain skill from `agents/skills/<domain>/SKILL.md`; load role instructions from `rules/` only when that role is active.
 3. **Deep work** — Load architecture, conventions, and tech stack only when implementing a specific component.
 4. **Review** — Load PR contract and quality gates only when reviewing.
 
