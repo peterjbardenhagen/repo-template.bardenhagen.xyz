@@ -66,7 +66,7 @@ This keeps every safety guard while reducing unnecessary code.
 ├── specs/                 # Spec-driven development artifacts
 ├── CODEOWNERS             # Auto-review assignment
 ├── .windsurfrules         # Windsurf AI rules
-├── rules/                 # Role-based agent skill files
+├── agents/skills/        # Canonical first-party skill library (single source of truth)\n├── rules/                 # Role-based agent skill files
 │   ├── 01-architect.md    # Architecture agent
 │   ├── 02-coder.md        # Coding agent
 │   ├── 03-reviewer.md     # Code review agent
