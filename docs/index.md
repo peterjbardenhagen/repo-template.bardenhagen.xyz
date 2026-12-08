@@ -1,62 +1,119 @@
 ---
-title: Enterprise engineering documentation
-description: Azure, Azure SQL, GitHub Enterprise, Supabase and governed agentic engineering standards.
+title: Home
+description: A practical, agent-neutral GitHub template for secure, human-governed agentic software delivery.
 status: active
 last_updated: 2026-12-08
 owner: repository-maintainers
 ---
 
-# Repo Template Documentation
+<div class="home-hero" markdown>
 
-A reusable engineering baseline for modern software teams building and operating secure, enterprise-grade applications across **Microsoft Azure, Azure SQL, GitHub Personal and Enterprise, and Supabase** — with agentic AI integrated across the software delivery lifecycle.
+<p class="eyebrow">THE ENGINEERING BASELINE FOR AGENTIC SOFTWARE DELIVERY</p>
 
-The template is deliberately adaptable: select the controls and platform services that fit the project. Avoid unnecessary complexity, but do not compromise identity, data isolation, security, recoverability or production accountability.
+# Ship with agents. Govern with confidence.
 
-**Maintainer:** [Peter Bardenhagen — profile](https://peter.bardenhagen.xyz/) · [LinkedIn](https://au.linkedin.com/in/peterbardenhagen)
+A clean, adaptable GitHub starter for teams building secure, enterprise-grade software with AI agents in the loop. It brings the engineering contract, architecture, delivery workflow, security controls and human approval points together in one place.
 
-## Start with the platform standards
+<div class="home-actions" markdown>
+
+[Use this template](engineering/make-this-your-repo-template.md){.home-button .home-button-primary}
+[Explore the Agentic SDLC](agentic/sdlc.md){.home-button .home-button-secondary}
+
+</div>
+
+<p class="hero-note">Agent-neutral by design · Human-governed delivery · Adopt only what your project needs</p>
+
+</div>
+
+## Start with the path that fits
+
+<p class="home-section-lead">Use the template to start cleanly, or bring its practices into an existing repository in controlled, reviewable steps. It is a foundation — not a mandate to install every tool.</p>
 
 <div class="grid cards" markdown>
 
--   :material-microsoft-azure:{ .lg .middle } **Azure engineering**
+-   :material-rocket-launch-outline:{ .lg .middle } **Starting a new project**
 
     ---
 
-    Landing zones, Entra identity, managed identities, Key Vault, networking, IaC, OIDC, deployment and Well-Architected operations.
+    Create a GitHub repository from the template, then use the guided setup prompt to tailor its controls, architecture and delivery workflow.
 
-    [Azure standard](cloud/azure-engineering-standard.md)
+    [Create your repository](engineering/make-this-your-repo-template.md)
 
--   :material-database:{ .lg .middle } **Azure SQL**
-
-    ---
-
-    Data architecture, Entra authentication, private connectivity, migration discipline, performance, backups and CI/CD.
-
-    [Azure SQL standard](data/azure-sql-engineering-standard.md)
-
--   :material-github:{ .lg .middle } **GitHub Personal and Enterprise**
+-   :material-source-branch:{ .lg .middle } **Improving an existing repo**
 
     ---
 
-    Personal developer security, organisation governance, Enterprise controls, Actions, runners, rulesets and supply-chain security.
+    Assess what already works, keep project-specific decisions, and adopt the standards that add real value without replacing the codebase.
 
-    [GitHub standard](engineering/github-personal-and-enterprise.md)
+    [Follow the adoption guide](engineering/using-the-template.md)
 
--   :material-elephant:{ .lg .middle } **Supabase**
-
-    ---
-
-    PostgreSQL, migrations, RLS, Auth, Storage, Edge Functions, CLI, MCP and production operations.
-
-    [Supabase standard](data/supabase-engineering-standard.md)
-
--   :material-robot:{ .lg .middle } **Agentic engineering**
+-   :material-robot-outline:{ .lg .middle } **Building with AI agents**
 
     ---
 
-    Bounded agents, skills, MCP, multi-agent orchestration, evaluation, auditability, human approval and safe autonomy.
+    Define bounded tasks, scoped tools, budgets, verification evidence and the human approval points that keep autonomy safe.
 
-    [Agentic practices](agentic/agentic-engineering-practices.md)
+    [Explore agentic practices](agentic/agentic-engineering-practices.md)
+
+-   :material-shield-check-outline:{ .lg .middle } **Strengthening engineering foundations**
+
+    ---
+
+    Apply practical patterns for identity, security, architecture, CI/CD, data, observability and recoverable production operations.
+
+    [Browse the standards](engineering/implementation-checklist.md)
+
+</div>
+
+## A lifecycle with clear accountability
+
+<p class="home-section-lead">The same delivery discipline applies whether work is performed by a developer, a coding agent or a coordinated team of agents.</p>
+
+<ol class="home-steps">
+  <li><strong>Discover</strong><br>Understand the problem, users, constraints and risks.</li>
+  <li><strong>Plan</strong><br>Agree scope, acceptance criteria and architecture.</li>
+  <li><strong>Build</strong><br>Work in bounded tasks on an isolated branch.</li>
+  <li><strong>Verify</strong><br>Run independent tests, security checks and review.</li>
+  <li><strong>Release</strong><br>Use explicit approval, deployment evidence and monitoring.</li>
+</ol>
+
+[Read the full Agentic SDLC](agentic/sdlc.md) · [See end-to-end delivery](agentic/e2e-sdlc.md) · [Review ways of working](agentic/ways-of-working.md)
+
+## Reusable engineering foundations
+
+<div class="grid cards" markdown>
+
+-   :material-microsoft-azure:{ .lg .middle } **Cloud and platform architecture**
+
+    ---
+
+    Azure landing zones, Entra identity, managed identities, Key Vault, private networking, infrastructure as code and Well-Architected operations.
+
+    [Azure engineering standard](cloud/azure-engineering-standard.md)
+
+-   :material-database-outline:{ .lg .middle } **Data engineering**
+
+    ---
+
+    Azure SQL and Supabase patterns for identity, migrations, data isolation, performance, backup, recovery and deployment.
+
+    [Azure SQL](data/azure-sql-engineering-standard.md) · [Supabase](data/supabase-engineering-standard.md)
+
+-   :material-github:{ .lg .middle } **GitHub governance**
+
+    ---
+
+    Personal and enterprise account security, rulesets, pull-request workflows, Actions, runners and software supply-chain controls.
+
+    [GitHub standards](engineering/github-standards.md)
+
+-   :material-clipboard-check-outline:{ .lg .middle } **Quality and security**
+
+    ---
+
+    Risk-based testing, AI agent security, accessibility, privacy, dependency controls and verifiable release evidence.
+
+    [Security guide](security/guide.md) · [Quality standards](quality/documentation-site-standard.md)
 
 </div>
 
@@ -98,34 +155,29 @@ Use the published documentation site for navigable HTML pages: [Open the documen
 
 ## Make this your repository template
 
-Create a new repository from this template, then give the setup prompt below to your preferred coding agent. The agent must inspect the target repository before changing it and tailor the standards to the actual workload.
+-   :material-shield-lock-outline:{ .lg .middle } **Report a security issue**
 
-[**Create a repository and copy the agent prompt →**](engineering/make-this-your-repo-template.md) · [MCP and agent skills](engineering/mcp-and-agent-skills.md) · [Review MCP configuration](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/.mcp.json)
+    ---
 
-```text
-Set up this repository using the Repo Template engineering contract. First read AGENTS.md, README.md, CONTRIBUTING.md, SECURITY.md and the relevant platform standards. Inspect the existing project before changing it. Identify the real requirements, data classification, trust boundaries, hosting model and operational constraints. Select only the Azure, Azure SQL, GitHub and Supabase capabilities the project needs; do not add services or agents without a justified requirement. Define acceptance criteria and a threat model. Use least-privilege identities, short-lived credentials and protected environments. For agentic work, define bounded tools, budgets, stop conditions and human approval points. Implement on a feature branch, run relevant tests and security checks, record evidence, and open a pull request. Never expose secrets, bypass branch protections, self-approve changes or deploy destructive/production changes without explicit human approval.
-```
+    Do not disclose vulnerabilities in a public issue. Use GitHub private vulnerability reporting or contact the maintainer directly.
 
-## Agentic software delivery
+    [Read the security policy](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/SECURITY.md)
 
-- [Agentic engineering practices](agentic/agentic-engineering-practices.md) — task contracts, trust boundaries, MCP, skills, multi-agent work, evaluations and human accountability.
-- [Agentic AI ways of working](agentic/ways-of-working.md) — lifecycle, responsibilities, review, release, security and retrospectives.
-- [Agentic SDLC](agentic/sdlc.md) — plan, build, verify, release and observe.
-- [AI agent security testing](security/ai-agent-security-testing.md) — prompt injection, tool misuse, permissions and regression evaluation.
+</div>
 
-## Engineering and operations
+## Maintainer and contact
 
-- [Use the template](engineering/using-the-template.md) — create a repository from this template or retrofit an existing repository safely.
-- [Git workflow](engineering/git-workflow.md)
-- [GitHub Actions best practices](engineering/github-actions-best-practices.md)
-- [GitHub CLI and secret management](engineering/github-cli-and-secret-management.md)
-- [MCP and agent skills](engineering/mcp-and-agent-skills.md)
-- [Security guide](security/guide.md)
-- [Privacy, governance and security](security/privacy-governance-and-security.md)
-- [Architecture decisions](decisions/README.md)
+<div class="maintainer-card" markdown>
 
-## Design principle
+**Peter Bardenhagen**  
+Maintainer · Solution and AI architecture · Agentic engineering
 
-This repository is a starter standard, not a mandate to enable every feature in every derived repository. Prefer deterministic code for deterministic work; introduce agents where reasoning and adaptive orchestration add value. Keep architecture, permissions and operations understandable. Every production capability must have a named owner, observable behaviour, recovery path and verifiable security boundary.
+<div class="maintainer-links" markdown>
 
-[Open the source repository](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz) · [Discussions](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/discussions)
+[Personal website](https://peter.bardenhagen.xyz/) · [LinkedIn](https://au.linkedin.com/in/peterbardenhagen) · [GitHub](https://github.com/peterjbardenhagen) · [peter@bardenhagen.xyz](mailto:peter@bardenhagen.xyz)
+
+</div>
+
+For questions about the template, open a [GitHub discussion](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/discussions) or email the maintainer.
+
+</div>

@@ -1,9 +1,9 @@
-site_name: Repo Template — Agentic AI SDLC
-site_description: Enterprise engineering standards and agentic software delivery guidance for Azure, Azure SQL, GitHub Personal and Enterprise, and Supabase.
+site_name: Repo Template
+site_description: An agent-neutral GitHub starter for secure, human-governed Agentic SDLC delivery — architecture, engineering standards, automation and operations.
 site_author: Peter Bardenhagen
 site_url: https://repo-template.bardenhagen.xyz/
 repo_url: https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz
-repo_name: peterjbardenhagen/repo-template.bardenhagen.xyz
+repo_name: Source on GitHub
 edit_uri: edit/main/docs/
 docs_dir: docs
 site_dir: site
@@ -34,21 +34,23 @@ theme:
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: indigo
-      accent: cyan
+      primary: blue
+      accent: teal
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: indigo
-      accent: cyan
+      primary: blue
+      accent: teal
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
   font:
     text: Inter
     code: JetBrains Mono
+  icon:
+    repo: fontawesome/brands/github
 
 extra_css:
   - assets/stylesheets/extra.css
@@ -56,15 +58,19 @@ extra_javascript:
   - assets/javascripts/mermaid-init.mjs
 
 markdown_extensions:
-  - meta
   - admonition
   - attr_list
   - def_list
   - footnotes
   - md_in_html
+  - md_in_html
+  - meta
   - tables
   - toc:
       permalink: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
@@ -87,31 +93,40 @@ extra:
   social:
     - icon: fontawesome/solid/globe
       link: https://peter.bardenhagen.xyz/
-      name: Peter Bardenhagen — profile
-    - icon: fontawesome/brands/github
-      link: https://github.com/peterjbardenhagen
-      name: GitHub
+      name: Peter Bardenhagen — personal website
     - icon: fontawesome/brands/linkedin
       link: https://au.linkedin.com/in/peterbardenhagen
       name: Peter Bardenhagen on LinkedIn
+    - icon: fontawesome/brands/github
+      link: https://github.com/peterjbardenhagen
+      name: GitHub profile
+    - icon: fontawesome/solid/envelope
+      link: mailto:peter@bardenhagen.xyz
+      name: Email Peter
 
 copyright: Copyright &copy; 2026 Peter Bardenhagen. Documentation is maintained in the public GitHub template.
 
 nav:
   - Home: index.md
-  - Agentic Engineering:
+  - Start here:
+      - Create a repository: engineering/make-this-your-repo-template.md
+      - Adopt the template: engineering/using-the-template.md
+      - Template guide: engineering/template-guide.md
+      - Project context: project/context.md
+      - Project capabilities: project/capabilities.md
+  - Agentic SDLC:
       - Practices and governance: agentic/agentic-engineering-practices.md
       - Context7 documentation: agentic/context7.md
       - Ways of working: agentic/ways-of-working.md
       - Agentic SDLC: agentic/sdlc.md
+      - End-to-end delivery: agentic/e2e-sdlc.md
+      - Spec-driven development: agentic/spec-driven-development.md
       - Diagramming standard: agentic/diagramming-standard.md
       - Skills catalogue: agentic/skills-catalogue.md
-      - Dynamic harness roadmap: agentic/ultimate-agentic-harness-roadmap.md
-      - End-to-end SDLC: agentic/e2e-sdlc.md
-      - Spec-driven development: agentic/spec-driven-development.md
       - Agent tooling: agentic/agent-tooling.md
       - Development environments: agentic/environments.md
       - AI routing: agentic/9router.md
+      - Dynamic harness roadmap: agentic/ultimate-agentic-harness-roadmap.md
   - Cloud and data:
       - Azure engineering: cloud/azure-engineering-standard.md
       - Microsoft Foundry: cloud/microsoft-foundry.md
@@ -120,17 +135,14 @@ nav:
       - Local LLM platforms: cloud/local-llm-platforms.md
       - Enterprise AI platforms: cloud/enterprise-ai-platforms.md
       - Vercel, Node.js and AI Gateway: cloud/vercel-nodejs-ai-gateway.md
-  - GitHub:
-      - Personal and Enterprise: engineering/github-personal-and-enterprise.md
+  - GitHub and engineering:
+      - GitHub Personal and Enterprise: engineering/github-personal-and-enterprise.md
       - GitHub CLI and secret management: engineering/github-cli-and-secret-management.md
       - GitHub settings and features: engineering/github-settings-and-features.md
       - GitHub Actions best practices: engineering/github-actions-best-practices.md
       - GitHub standards: engineering/github-standards.md
       - GitHub recommendations: engineering/github-recommendations-2026.md
       - Git workflow: engineering/git-workflow.md
-  - Engineering:
-      - Template adoption: engineering/using-the-template.md
-      - Make this your repo template: engineering/make-this-your-repo-template.md
       - Agent-framework-agnostic development: engineering/agent-framework-agnostic.md
       - MCP and agent skills: engineering/mcp-and-agent-skills.md
       - Architecture: engineering/architecture.md
@@ -140,8 +152,7 @@ nav:
       - Implementation checklist: engineering/implementation-checklist.md
       - Versioning: engineering/versioning.md
       - Productised agile delivery: engineering/productised-agile-delivery.md
-      - Template guide: engineering/template-guide.md
-  - Security:
+  - Security, quality and UX:
       - Security guide: security/guide.md
       - Privacy, governance and security: security/privacy-governance-and-security.md
       - AI agent security testing: security/ai-agent-security-testing.md
@@ -149,24 +160,19 @@ nav:
       - Incident response: security/incident-response.md
       - Supply chain: security/supply-chain.md
       - Vercel OIDC: security/vercel-oidc.md
-  - Product experience:
-      - Brand guidelines: marketing/brand-guidelines.md
-      - Website standards: marketing/standards.md
-      - Marketing website template: marketing/template.md
-      - Website polishing checklist: website-polishing-standards.md
-  - Quality:
       - Accessibility: quality/accessibility.md
       - SEO: quality/seo.md
       - Documentation website standard: quality/documentation-site-standard.md
       - WCAG AA standards: wcag-aa-standards.md
       - Web standards: web-standards.md
-  - Architecture decisions:
+      - Brand guidelines: marketing/brand-guidelines.md
+      - Website standards: marketing/standards.md
+      - Marketing website template: marketing/template.md
+      - Website polishing checklist: website-polishing-standards.md
+  - Architecture and decisions:
       - Overview: decisions/README.md
       - ADR-000 Agentic SDLC: decisions/ADR-000-agentic-sdlc-standard.md
       - ADR-001: decisions/ADR-001-record-architecture-decisions.md
-  - Project:
-      - Context: project/context.md
-      - Capabilities: project/capabilities.md
   - Operations:
       - Workflows: workflows.md
       - Release notes: release-notes.md
