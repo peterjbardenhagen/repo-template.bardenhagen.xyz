@@ -1,32 +1,19 @@
-# Use an official Node runtime. Override the major version to match the target project.
-FROM node:26-alpine AS base
-
-RUN apk add --no-cache jq
-WORKDIR /app
-
-# Copy the repository first: package*.json is optional in this multi-stack template.
+# Build the documentation as a real static website.
+FROM python:3.13-alpine AS docs-build
+WORKDIR /src
+RUN apk add --no-cache git
+COPY requirements-docs.txt .
+RUN pip install --no-cache-dir -r requirements-docs.txt
 COPY . .
+RUN mkdocs build --strict && python scripts/test-docs-site.py site
 
-# Install production dependencies only when a Node manifest exists.
-RUN if [ -f package.json ]; then \
-      if [ -f package-lock.json ]; then npm ci --omit=dev; \
-      else npm install --omit=dev; fi; \
-    else echo "No package.json found; skipping npm dependency installation"; fi
-
-# Run the build script when supplied. Keep a minimal health-serving entry point
-# for an otherwise empty starter template so the image remains runnable.
-RUN if [ -f package.json ] && jq -e '.scripts.build' package.json >/dev/null 2>&1; then npm run build; fi \
-    && if [ ! -f dist/index.js ]; then \
-         mkdir -p dist; \
-         printf '%s\n' 'const http = require("node:http");' 'const server = http.createServer((_req, res) => { res.writeHead(200, { "content-type": "text/plain; charset=utf-8" }); res.end("Template container is running\\n"); });' 'server.listen(process.env.PORT || 3000, "0.0.0.0");' > dist/index.js; \
-       fi
-
-FROM node:26-alpine AS production
-ENV NODE_ENV=production
+# Serve the generated HTML with a small, hardened Node.js server.
+FROM node:26-alpine AS runtime
+ENV NODE_ENV=production PORT=3000
 WORKDIR /app
-
-# Copy the complete prepared application; no optional paths are assumed.
-COPY --from=base --chown=node:node /app /app
+COPY --from=docs-build --chown=node:node /src/site ./site
+COPY --chown=node:node server.js ./server.js
 USER node
 EXPOSE 3000
-CMD ["node", "dist/index.js"]
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 CMD node -e "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+CMD ["node", "server.js"]
