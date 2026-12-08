@@ -1,0 +1,5 @@
+name: "github-auto-merge"
+title: "GitHub Auto Merge"
+description: "Sweep repositories in one pass by saving stray work, approving and merging open PRs against exact head SHAs, updating branches and deleting only verified landed branches."
+category: "Work and knowledge"
+include_in_prompt: false
