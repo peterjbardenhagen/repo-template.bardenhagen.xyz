@@ -86,7 +86,7 @@ Set up this repository using the Repo Template engineering contract. First read 
 - [MCP and agent skills](engineering/mcp-and-agent-skills.md)
 - [Security guide](security/guide.md)
 - [Privacy, governance and security](security/privacy-governance-and-security.md)
-- [Architecture decisions](decisions/)
+- [Architecture decisions](decisions/README.md)
 
 ## Design principle
 
