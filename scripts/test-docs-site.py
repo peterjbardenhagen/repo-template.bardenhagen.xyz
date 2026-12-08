@@ -132,6 +132,43 @@ for expected in ("engineering/template-guide/index.html", "agentic/sdlc/index.ht
         if 'class="page-freshness"' not in html:
             errors.append(f"Missing latest source modification date: {expected}")
 
+required_metadata_pages = (
+    "agentic/agentic-engineering-practices.md",
+    "agentic/agent-tooling.md",
+    "agentic/sdlc.md",
+    "agentic/skills-catalogue.md",
+    "agentic/diagramming-standard.md",
+    "cloud/azure-engineering-standard.md",
+    "data/azure-sql-engineering-standard.md",
+    "data/supabase-engineering-standard.md",
+    "engineering/github-personal-and-enterprise.md",
+    "engineering/template-guide.md",
+    "quality/seo.md",
+    "quality/documentation-site-standard.md",
+    "architecture.md",
+    "index.md",
+)
+for relative in required_metadata_pages:
+    source = root.parent / "docs" / relative
+    if not source.is_file():
+        errors.append(f"Missing metadata source page: docs/{relative}")
+        continue
+    content = source.read_text(encoding="utf-8")
+    match = __import__("re").match(r"^---\\s*\\n(.*?)\\n---\\s*\\n", content, __import__("re").S)
+    if not match:
+        errors.append(f"docs/{relative}: missing YAML frontmatter")
+        continue
+    frontmatter = match.group(1)
+    for key in ("title", "description", "status", "last_updated", "owner"):
+        if not __import__("re").search(rf"^{key}:\\s*\\S", frontmatter, __import__("re").M):
+            errors.append(f"docs/{relative}: missing required frontmatter field '{key}'")
+    status = __import__("re").search(r"^status:\\s*(\\w+)", frontmatter, __import__("re").M)
+    if status and status.group(1) not in {"draft", "active", "deprecated", "archived"}:
+        errors.append(f"docs/{relative}: invalid status '{status.group(1)}'")
+    updated = __import__("re").search(r"^last_updated:\\s*(\\d{4}-\\d{2}-\\d{2})$", frontmatter, __import__("re").M)
+    if updated is None:
+        errors.append(f"docs/{relative}: last_updated must use YYYY-MM-DD")
+
 if errors:
     print("\n".join(f"ERROR: {item}" for item in errors), file=sys.stderr)
     sys.exit(1)
