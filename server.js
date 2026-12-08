@@ -40,6 +40,9 @@ function send(res, status, body, headers = {}) {
 }
 
 const server = http.createServer((req, res) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    return send(res, 405, 'Method not allowed', { Allow: 'GET, HEAD' });
+  }
   const url = new URL(req.url || '/', 'http://localhost');
   if (url.pathname === '/healthz') return send(res, 200, 'ok');
 
@@ -92,16 +95,13 @@ const server = http.createServer((req, res) => {
       'Cache-Control': isHtml ? 'public, max-age=0, must-revalidate' : isAsset ? 'public, max-age=31536000, immutable' : 'public, max-age=3600',
     };
     if (req.method === 'HEAD') {
-      res.writeHead(200, headers);
-      return res.end();
+      const acceptGzip = /gzip/.test(req.headers['accept-encoding'] || '') && /^(text\\/|application\\/(?:javascript|json|xml))/.test(headers['Content-Type']);
+    if (acceptGzip) {
+      headers['Content-Encoding'] = 'gzip';
+      headers.Vary = 'Accept-Encoding';
     }
     res.writeHead(200, headers);
-    const acceptGzip = /gzip/.test(req.headers['accept-encoding'] || '') && /^(text\/|application\/(?:javascript|json|xml))/.test(headers['Content-Type']);
-    if (acceptGzip) {
-      res.setHeader('Content-Encoding', 'gzip');
-      res.setHeader('Vary', 'Accept-Encoding');
-      return pipeline(fs.createReadStream(target), createGzip(), res, () => {});
-    }
+    if (acceptGzip) return pipeline(fs.createReadStream(target), createGzip(), res, () => {});
     return fs.createReadStream(target).pipe(res);
   } catch {
     return send(res, 500, 'Internal server error');
