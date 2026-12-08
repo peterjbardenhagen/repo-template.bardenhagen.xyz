@@ -25,7 +25,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Build production image (strict docs, links and Mermaid syntax)
-        run: docker build --pull --tag repo-template-docs:test .
+        run: docker build --pull --build-arg REQUIRE_GIT_DATES=true --tag repo-template-docs:test .
       - name: Start site
         run: docker run --detach --rm --name repo-template-docs -p 127.0.0.1:8080:3000 repo-template-docs:test
       - name: Verify HTML routes, redirects, sitemap and robots
