@@ -14,6 +14,8 @@ The repository's first-party skills live in one place: [`agents/skills/`](https:
 
 | Domain | Skill |
 |---|---|
+| Template uplift | [Template uplift](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/agents/skills/template-uplift/SKILL.md) | Promote reusable improvements into the template safely |
+| GitHub cleanup | [GitHub cleanup](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/agents/skills/github-cleanup/SKILL.md) | Audit and plan repository cleanup without destructive defaults |
 | Agentic engineering | [Agentic engineering](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/agents/skills/agentic-engineering/SKILL.md) |
 | Azure architecture | [Azure architecture](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/agents/skills/azure-architecture/SKILL.md) |
 | Azure SQL | [Azure SQL](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/agents/skills/azure-sql/SKILL.md) |
