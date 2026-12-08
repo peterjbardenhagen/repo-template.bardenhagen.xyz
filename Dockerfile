@@ -7,7 +7,9 @@ RUN pip install --no-cache-dir -r requirements-docs.txt
 COPY . .
 # Pin the Mermaid parser to the same version used by the browser renderer.
 RUN npm install --prefix /src --no-save --no-audit --no-fund mermaid@12.0.0
+ARG REQUIRE_GIT_DATES=false
 RUN mkdocs build --strict \
+    && REQUIRE_GIT_DATES=$REQUIRE_GIT_DATES python scripts/add-page-freshness.py site \
     && python scripts/test-docs-site.py site \
     && node scripts/test-mermaid.mjs
 
