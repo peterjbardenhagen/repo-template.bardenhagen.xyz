@@ -695,7 +695,10 @@ Repository cleanup is audit-first and non-destructive. First-party skills are ce
 | Skill | Location | Trigger |
 |---|---|---|
 | `github-cleanup` | `agents/skills/github-cleanup/SKILL.md` | Audit branch hygiene, rulesets, stale resources and propose safe cleanup |
+| `github-auto-merge` | `agents/skills/github-auto-merge/SKILL.md` | Sweep open PRs: verify, approve where allowed, merge, clean up landed branches |
 | `template-uplift` | `agents/skills/template-uplift/SKILL.md` | Promote a reusable improvement into this template |
+
+The legacy `.kilo/skills/github-cleanup` and `pr-auto-merge` are superseded: the canonical tree now carries a new audit-first `github-cleanup` skill and the `github-auto-merge` sweep skill. All 32 curated skills live in `/agents/skills/` (see `agents/skills/README.md`); the old `.agents/skills/` location is a legacy mirror pending a deletion pass.
 
 ### Safe cleanup checklist
 
