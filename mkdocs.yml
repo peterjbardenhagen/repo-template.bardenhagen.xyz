@@ -48,6 +48,8 @@ theme:
 
 extra_css:
   - assets/stylesheets/extra.css
+extra_javascript:
+  - assets/javascripts/mermaid-init.js
 
 markdown_extensions:
   - meta
@@ -90,6 +92,8 @@ nav:
       - Practices and governance: agentic/agentic-engineering-practices.md
       - Ways of working: agentic/ways-of-working.md
       - Agentic SDLC: agentic/sdlc.md
+      - Diagramming standard: agentic/diagramming-standard.md
+      - Skills catalogue: agentic/skills-catalogue.md
       - Dynamic harness roadmap: agentic/ultimate-agentic-harness-roadmap.md
       - End-to-end SDLC: agentic/e2e-sdlc.md
       - Spec-driven development: agentic/spec-driven-development.md
