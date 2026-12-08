@@ -9,7 +9,9 @@ docs_dir: docs
 site_dir: site
 use_directory_urls: true
 strict: true
-exclude_docs: |\n  status/blockers.md\n  status/handoff.md
+exclude_docs: |
+  status/blockers.md
+  status/handoff.md
 
 theme:
   name: material
