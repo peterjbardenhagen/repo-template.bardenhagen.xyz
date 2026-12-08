@@ -34,7 +34,7 @@ Read in this order:
 | [GitHub Personal and Enterprise](docs/engineering/github-personal-and-enterprise.md) | Personal account security, Enterprise governance, Actions, runners and supply-chain controls |
 | [Supabase engineering standard](docs/data/supabase-engineering-standard.md) | PostgreSQL, RLS, Auth, Storage, Edge Functions, migrations and MCP |
 | [Agentic engineering practices](docs/agentic/agentic-engineering-practices.md) | Bounded agents, MCP, skills, multi-agent orchestration, evaluation and human approval |
-| [Canonical agent skills](agents/skills/README.md) | One maintained library for Azure, .NET, Python, Supabase, GitHub, coding, testing, diagramming, UI/UX and standards |
+| [Canonical agent skills](agents/skills/README.md) | One maintained library for agentic engineering, Azure, .NET, Python, Supabase, GitHub, safe cleanup, coding, testing, diagramming, UI/UX and standards |
 | [Diagramming standard](docs/agentic/diagramming-standard.md) | Choose Mermaid, Excalidraw or Figma for the right job |
 | [docs/cloud/](docs/cloud/) | Enterprise AI platforms: Microsoft Foundry / Azure, Amazon Bedrock, Vertex AI / Gemini |
 | [docs/engineering/](docs/engineering/) | Architecture, components, git workflow, GitHub standards, CI/CD, versioning, template guide, productised Agile delivery |
@@ -485,7 +485,7 @@ This template integrates with orchestration platforms or kanban boards:
 │   ├── wcag-aa-standards.md     # Accessibility standards
 │   └── 9router-integration.md   # 9Router AI gateway setup
 │
-├── rules/                       # Role-based agent skill files
+├── rules/                       # Role-based agent instructions (reference canonical skills)
 │   ├── README.md                # Role index
 │   ├── 01-architect.md          # Architecture agent
 │   ├── 02-coder.md              # Implementation agent
