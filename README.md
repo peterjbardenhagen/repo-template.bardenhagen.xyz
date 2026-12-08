@@ -4,7 +4,7 @@
 
 **Maintainer:** [Peter Bardenhagen — profile](https://peter.bardenhagen.xyz/) · [LinkedIn](https://au.linkedin.com/in/peterbardenhagen)
 
-**Use this template:** [Create a repository and copy the agent prompt](https://peterjbardenhagen.github.io/repo-template.bardenhagen.xyz/engineering/make-this-your-repo-template/)
+**Use this template:** [Create a repository and copy the agent prompt](https://repo-template.bardenhagen.xyz/engineering/make-this-your-repo-template/)
 
 ## Start here
 
