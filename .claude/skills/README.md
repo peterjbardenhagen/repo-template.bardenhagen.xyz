@@ -1,28 +1,9 @@
-# Skills
+# Claude Code skill adapters
 
-Drop project-specific Claude Code skills here, one directory per skill:
+First-party engineering skills are maintained in one place: [agents/skills/](../../agents/skills/README.md). Read the matching canonical SKILL.md from that directory rather than copying its content here.
 
-```
-.claude/skills/
-└── my-skill/
-    └── SKILL.md
-```
+Provider-specific SKILL.md files may be thin adapters with the required Claude Code frontmatter and a pointer to the canonical skill. Do not fork repository policy or duplicate first-party instructions.
 
-`SKILL.md` needs YAML frontmatter (`name`, `description`) followed by the skill's instructions. See the [Claude Code skills docs](https://docs.claude.com/en/docs/claude-code) for the current format.
+Third-party packages installed in this directory are optional dependencies. Review their provenance, licence, scripts, permissions and destructive behaviour before use. Never run a skill that self-approves PRs, blindly resolves conflicts, disables branch protection, deletes branches, or deploys production without explicit human approval.
 
-Use a skill when a task is repeatable and has a clear trigger phrase (e.g. "deploy to staging", "run the migration checklist") — not for one-off instructions, which belong in `AGENTS.md` or the relevant `rules/` file instead.
-
-## Shipped with the template
-
-- **`template-uplift/`** — promote an improvement from this project back into
-  `repo-template.bardenhagen.xyz`, so every future project inherits it. Fires on
-  "add this to the template" / "every project should do this", or after fixing a
-  bug whose root cause would recur in any project built from the template.
-
-- **`github-cleanup/`** — keep the GitHub repo tidy: ensure `main` is the
-  default branch, merge legacy `master`/`Master` branches into `main`, and
-  delete stale merged branches. Fires on "clean up this repo", "tidy branches",
-  or "merge legacy branches".
-
-Add your own alongside it as the project accumulates repeatable workflows worth
-packaging.
+See [canonical skills](../../agents/skills/README.md) and [external skill package governance](../../.agents/skills/README.md).
