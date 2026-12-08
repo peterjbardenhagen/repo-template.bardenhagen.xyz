@@ -29,7 +29,12 @@ Read in this order:
 | [GitHub CLI and secret management](docs/engineering/github-cli-and-secret-management.md) | Secure CLI authentication, Azure Key Vault, Doppler and credential rotation |
 | [Vercel, Node.js and AI Gateway](docs/cloud/vercel-nodejs-ai-gateway.md) | Vercel deployment, Node.js and provider-neutral AI integration |
 | [Privacy, governance and security](docs/security/privacy-governance-and-security.md) | Privacy by design, data classification, Australian guidance and AI controls |
-| [Azure engineering standard](docs/cloud/azure-engineering-standard.md) | Azure landing zones, Entra identity, Key Vault, networking, IaC, OIDC and operations |\n| [Azure SQL engineering standard](docs/data/azure-sql-engineering-standard.md) | Azure SQL architecture, migrations, security, performance, backups and CI/CD |\n| [GitHub Personal and Enterprise](docs/engineering/github-personal-and-enterprise.md) | Personal account security, Enterprise governance, Actions, runners and supply-chain controls |\n| [Supabase engineering standard](docs/data/supabase-engineering-standard.md) | PostgreSQL, RLS, Auth, Storage, Edge Functions, migrations and MCP |\n| [Agentic engineering practices](docs/agentic/agentic-engineering-practices.md) | Bounded agents, MCP, skills, multi-agent orchestration, evaluation and human approval |\n| [docs/cloud/](docs/cloud/) | Enterprise AI platforms: Microsoft Foundry / Azure, Amazon Bedrock, Vertex AI / Gemini |
+| [Azure engineering standard](docs/cloud/azure-engineering-standard.md) | Azure landing zones, Entra identity, Key Vault, networking, IaC, OIDC and operations |
+| [Azure SQL engineering standard](docs/data/azure-sql-engineering-standard.md) | Azure SQL architecture, migrations, security, performance, backups and CI/CD |
+| [GitHub Personal and Enterprise](docs/engineering/github-personal-and-enterprise.md) | Personal account security, Enterprise governance, Actions, runners and supply-chain controls |
+| [Supabase engineering standard](docs/data/supabase-engineering-standard.md) | PostgreSQL, RLS, Auth, Storage, Edge Functions, migrations and MCP |
+| [Agentic engineering practices](docs/agentic/agentic-engineering-practices.md) | Bounded agents, MCP, skills, multi-agent orchestration, evaluation and human approval |
+| [docs/cloud/](docs/cloud/) | Enterprise AI platforms: Microsoft Foundry / Azure, Amazon Bedrock, Vertex AI / Gemini |
 | [docs/engineering/](docs/engineering/) | Architecture, components, git workflow, GitHub standards, CI/CD, versioning, template guide, productised Agile delivery |
 | [docs/security/](docs/security/) | Security guide, compliance, incident response, supply chain, Vercel OIDC |
 | [docs/quality/](docs/quality/) | Accessibility and SEO |
