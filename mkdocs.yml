@@ -1,22 +1,28 @@
 site_name: Repo Template — Agentic AI SDLC
-site_description: Enterprise-ready engineering standards for Azure, GitHub, Supabase and secure agentic software delivery.
-site_url: https://peterjbardenhagen.github.io/repo-template.bardenhagen.xyz/
+site_description: Enterprise engineering standards and agentic software delivery guidance for Azure, Azure SQL, GitHub Personal and Enterprise, and Supabase.
+site_author: Peter Bardenhagen
+site_url: https://repo-template.bardenhagen.xyz/
 repo_url: https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz
 repo_name: peterjbardenhagen/repo-template.bardenhagen.xyz
 edit_uri: edit/main/docs/
-
 docs_dir: docs
 site_dir: site
+use_directory_urls: true
+strict: true
 
 theme:
   name: material
+  custom_dir: docs/overrides
   language: en
   features:
     - navigation.instant
+    - navigation.instant.progress
     - navigation.sections
     - navigation.top
     - navigation.footer
     - navigation.tabs
+    - navigation.path
+    - toc.follow
     - search.suggest
     - search.highlight
     - content.action.edit
@@ -36,8 +42,15 @@ theme:
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
+  font:
+    text: Inter
+    code: JetBrains Mono
+
+extra_css:
+  - assets/stylesheets/extra.css
 
 markdown_extensions:
+  - meta
   - admonition
   - attr_list
   - def_list
@@ -52,15 +65,24 @@ markdown_extensions:
 
 plugins:
   - search
+  - git-revision-date-localized:
+      type: date
+      fallback_to_build_date: true
 
 extra:
+  generator: false
   social:
     - icon: fontawesome/solid/globe
       link: https://peter.bardenhagen.xyz/
       name: Peter Bardenhagen — profile
+    - icon: fontawesome/brands/github
+      link: https://github.com/peterjbardenhagen
+      name: GitHub
     - icon: fontawesome/brands/linkedin
       link: https://au.linkedin.com/in/peterbardenhagen
       name: Peter Bardenhagen on LinkedIn
+
+copyright: Copyright &copy; 2026 Peter Bardenhagen. Documentation is maintained in the public GitHub template.
 
 nav:
   - Home: index.md
