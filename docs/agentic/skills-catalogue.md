@@ -14,6 +14,7 @@ The repository's first-party skills live in one place: [`agents/skills/`](https:
 
 | Domain | Skill |
 |---|---|
+| Agentic engineering | [Agentic engineering](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/agents/skills/agentic-engineering/SKILL.md) |
 | Azure architecture | [Azure architecture](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/agents/skills/azure-architecture/SKILL.md) |
 | Azure SQL | [Azure SQL](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/agents/skills/azure-sql/SKILL.md) |
 | .NET | [.NET engineering](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/agents/skills/dotnet/SKILL.md) |
