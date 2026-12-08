@@ -3,11 +3,17 @@
 ## [Unreleased]
 
 ### Added
+- Add a canonical Context7 documentation skill and rendered engineering guide for version-matched, primary-source technical research, with explicit privacy and trust boundaries.
+- Add Context7 to the published skills catalogue and documentation navigation.
+- Add a two-way template/product lifecycle diagram and promotion rules for safely upstreaming reusable product improvements.
 - Publish documentation as rendered HTML with directory URLs, canonical metadata, sitemap and robots.txt.
 - Add a static-site container build, source revision dates, responsive UI styling and strict rendered-link checks.
 - Add documentation-site SEO, accessibility, performance and release-quality standards.
 
 ### Changed
+- Clarify `agents/skills/` as the single source for first-party skills and classify `.agents/skills/` as a mixed legacy/third-party compatibility area; defer destructive cleanup until agent references and package provenance are audited.
+- Improve MkDocs Material reading, tabbed content, details, task-list and keyboard-focus presentation while preserving existing routes and static-site tooling.
+- Add a direct rendered-HTML documentation link and strengthen the documentation homepage entry points.
 - Redirect legacy Markdown page URLs to rendered HTML routes and refresh the agentic SDLC guidance.
 - Added October 2026 GitHub recommendations for rulesets, PR freshness, agentic workflows, MCP governance, security automation, and safe AI-assisted engineering.
 - Five-phase Agentic AI SDLC mapping, branch/commit provenance conventions, and phased dynamic harness roadmap.

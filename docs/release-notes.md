@@ -1,5 +1,12 @@
 # Release Notes
 
+## Unreleased
+
+- Added a Context7 skill and guide for current, version-specific technical documentation.
+- Clarified the canonical first-party skills location and legacy/third-party compatibility boundary.
+- Improved documentation navigation and accessibility, and documented the two-way template/product improvement lifecycle.
+
+
 ## v3.0.0 — 2026-10-14
 
 - **Cleaner starting point:** six root documents (README, then AGENTS, then CLAUDE, plus CONTRIBUTING, SECURITY and CHANGELOG), with everything else under topic folders in `docs/`.
