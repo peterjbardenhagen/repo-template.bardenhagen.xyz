@@ -1,6 +1,6 @@
 # Repo Template — AI Agentic SDLC
 
-**Version:** 3.0.0 · **Last updated:** 14 October 2026 · [Changelog](CHANGELOG.md)
+**Version:** 3.1.0 · **Last updated:** 8 December 2026 · [Changelog](CHANGELOG.md)
 
 **Maintainer:** [Peter Bardenhagen — profile](https://peter.bardenhagen.xyz/) · [LinkedIn](https://au.linkedin.com/in/peterbardenhagen)
 
@@ -18,7 +18,7 @@ Read in this order:
 
 | Folder | What's in it |
 |---|---|
-| [docs/agentic/](docs/agentic/) | Agentic SDLC, end-to-end SDLC, spec-driven development, agent tooling, dev environments, AI routing |
+| [docs/agentic/](docs/agentic/) | Agentic SDLC, diagrams, canonical skill catalogue, end-to-end SDLC, spec-driven development, agent tooling and AI routing |
 | [Agentic AI ways of working](docs/agentic/ways-of-working.md) | End-to-end lifecycle, human/agent responsibilities, GitHub team model, review, release, security, definition of done, retrospectives |
 | [Dynamic Agentic Development Harness roadmap](docs/agentic/ultimate-agentic-harness-roadmap.md) | Phased evolution: MCP context, deterministic guardrails, evals, specialist agents and permission-aware memory |
 | [Repository architecture overview](docs/architecture.md) | Control-plane diagram, trust boundaries and project-specific architecture checklist |
@@ -33,11 +33,11 @@ Read in this order:
 | [Azure SQL engineering standard](docs/data/azure-sql-engineering-standard.md) | Azure SQL architecture, migrations, security, performance, backups and CI/CD |
 | [GitHub Personal and Enterprise](docs/engineering/github-personal-and-enterprise.md) | Personal account security, Enterprise governance, Actions, runners and supply-chain controls |
 | [Supabase engineering standard](docs/data/supabase-engineering-standard.md) | PostgreSQL, RLS, Auth, Storage, Edge Functions, migrations and MCP |
-| [Agentic engineering practices](docs/agentic/agentic-engineering-practices.md) | Bounded agents, MCP, skills, multi-agent orchestration, evaluation and human approval |
+| [Agentic engineering practices](docs/agentic/agentic-engineering-practices.md) | Bounded agents, MCP, skills, multi-agent orchestration, evaluation and human approval |\n| [Canonical agent skills](agents/skills/README.md) | One maintained library for Azure, .NET, Python, Supabase, GitHub, coding, testing, diagramming, UI/UX and standards |\n| [Diagramming standard](docs/agentic/diagramming-standard.md) | Choose Mermaid, Excalidraw or Figma for the right job |
 | [docs/cloud/](docs/cloud/) | Enterprise AI platforms: Microsoft Foundry / Azure, Amazon Bedrock, Vertex AI / Gemini |
 | [docs/engineering/](docs/engineering/) | Architecture, components, git workflow, GitHub standards, CI/CD, versioning, template guide, productised Agile delivery |
 | [docs/security/](docs/security/) | Security guide, compliance, incident response, supply chain, Vercel OIDC |
-| [docs/quality/](docs/quality/) | Accessibility and SEO |
+| [docs/quality/](docs/quality/) | Accessibility, SEO and documentation-site quality standards |
 | [docs/marketing/](docs/marketing/) | Marketing standards, template and brand guidelines |
 | [docs/project/](docs/project/) | Project context and capabilities (fill these in for your project) |
 | [docs/status/](docs/status/) | Agent working state: progress, handoff, blockers |
