@@ -1,3 +1,11 @@
+---
+title: Supabase engineering standard
+description: PostgreSQL, Row Level Security, Auth, Storage, Edge Functions, migrations and production operations.
+status: active
+last_updated: 2026-12-08
+owner: repository-maintainers
+---
+
 # Supabase engineering standard
 
 Supabase is a managed application platform built around PostgreSQL. Treat the database as the source of truth and use platform services deliberately: Postgres, Auth, Storage, Realtime, Edge Functions and branching each have separate security and operational considerations.
