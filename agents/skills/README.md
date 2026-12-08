@@ -43,6 +43,24 @@ Each skill must include YAML frontmatter with a concise name and trigger-oriente
 
 Third-party skill packages may be retained in their vendor-specific installation locations for compatibility. Treat them as external dependencies: review provenance, licence, version, scripts, permissions and update history. Do not silently copy their content into this first-party library. Where a third-party skill overlaps a first-party skill, the first-party skill owns repository policy and the third-party package is an optional implementation aid.
 
+## Existing external skill candidates
+
+The repository also contains third-party skill packs mirrored for different agent clients. These are **not first-party policy** and are not automatically trusted or approved. Review upstream provenance, licence, version, scripts, dependencies, network access and permissions before enabling any of them.
+
+| Capability | Existing package location | Review notes |
+|---|---|---|
+| Azure Well-Architected | `.agents/skills/azure-well-architected/` | Useful specialist checklist; reconcile with canonical Azure architecture skill |
+| Microsoft Foundry | `.agents/skills/microsoft-foundry/` | Microsoft-authored package; inspect its scripts and current version before use |
+| React performance | `.agents/skills/vercel-react-best-practices/` | Useful framework-specific reference; retrieve current APIs via Context7 |
+| UI/UX design intelligence | `.agents/skills/ui-ux-pro-max/`, `.agents/skills/impeccable/`, `.agents/skills/frontend-design/` | Choose one relevant pack; avoid loading overlapping design libraries together |
+| Web design/accessibility | `.agents/skills/web-design-guidelines/`, `.agents/skills/design-taste-frontend/` | Validate against WCAG 2.2 AA and current browser behaviour |
+| Test-driven development | `.agents/skills/tdd/` | Methodology aid; project acceptance criteria and test policy remain authoritative |
+| Code review | `.agents/skills/code-review/` | Review helper; never allow an agent to self-approve its PR |
+| GitHub Actions security | `.agents/skills/github-actions-security/` | Specialist review; verify every workflow permission and action pin |
+| GitHub issue/PR workflows | `.agents/skills/github-issues/`, `.agents/skills/create-github-issues-feature-from-implementation-plan/`, `.agents/skills/create-github-pull-request-from-specification/` | Must not bypass review, branch protections or approval boundaries |
+
+Never use bulk auto-merge or cleanup instructions that blindly resolve conflicts, disable protections, delete unverified branches or approve changes. The canonical GitHub cleanup skill is audit-first and approval-gated.
+
 ## Governance
 
 - Changes to this catalogue require normal pull-request review.
