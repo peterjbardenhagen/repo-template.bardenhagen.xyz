@@ -1,48 +1,95 @@
 ---
-title: Documentation
+title: Enterprise engineering documentation
+description: Azure, Azure SQL, GitHub Enterprise, Supabase and governed agentic engineering standards.
+status: active
+last_updated: 2026-12-08
+owner: repository-maintainers
 ---
 
 # Repo Template Documentation
 
-A practical, security-conscious starter for software teams using AI coding agents across the software delivery lifecycle.
+A reusable engineering baseline for modern software teams building and operating secure, enterprise-grade applications across **Microsoft Azure, Azure SQL, GitHub Personal and Enterprise, and Supabase** — with agentic AI integrated across the software delivery lifecycle.
 
-Use this guide to find the right standard, workflow, or setup instruction.
+The template is deliberately adaptable: select the controls and platform services that fit the project. Avoid unnecessary complexity, but do not compromise identity, data isolation, security, recoverability or production accountability.
 
 **Maintainer:** [Peter Bardenhagen — profile](https://peter.bardenhagen.xyz/) · [LinkedIn](https://au.linkedin.com/in/peterbardenhagen)
 
+## Start with the platform standards
+
+<div class="grid cards" markdown>
+
+-   :material-microsoft-azure:{ .lg .middle } **Azure engineering**
+
+    ---
+
+    Landing zones, Entra identity, managed identities, Key Vault, networking, IaC, OIDC, deployment and Well-Architected operations.
+
+    [Azure standard](cloud/azure-engineering-standard.md)
+
+-   :material-database:{ .lg .middle } **Azure SQL**
+
+    ---
+
+    Data architecture, Entra authentication, private connectivity, migration discipline, performance, backups and CI/CD.
+
+    [Azure SQL standard](data/azure-sql-engineering-standard.md)
+
+-   :material-github:{ .lg .middle } **GitHub Personal and Enterprise**
+
+    ---
+
+    Personal developer security, organisation governance, Enterprise controls, Actions, runners, rulesets and supply-chain security.
+
+    [GitHub standard](engineering/github-personal-and-enterprise.md)
+
+-   :material-elephant:{ .lg .middle } **Supabase**
+
+    ---
+
+    PostgreSQL, migrations, RLS, Auth, Storage, Edge Functions, CLI, MCP and production operations.
+
+    [Supabase standard](data/supabase-engineering-standard.md)
+
+-   :material-robot:{ .lg .middle } **Agentic engineering**
+
+    ---
+
+    Bounded agents, skills, MCP, multi-agent orchestration, evaluation, auditability, human approval and safe autonomy.
+
+    [Agentic practices](agentic/agentic-engineering-practices.md)
+
+</div>
+
 ## Make this your repository template
 
-Create a new repository from this template, then copy the prompt below into your preferred coding agent. The docs site supports copying code blocks using the copy icon.
+Create a new repository from this template, then give the setup prompt below to your preferred coding agent. The agent must inspect the target repository before changing it and tailor the standards to the actual workload.
 
 [**Create a repository and copy the agent prompt →**](engineering/make-this-your-repo-template.md) · [MCP and agent skills](engineering/mcp-and-agent-skills.md) · [Review MCP configuration](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/.mcp.json)
 
 ```text
-Set up this repository using the Repo Template engineering contract. First read AGENTS.md, README.md, CONTRIBUTING.md, SECURITY.md and the relevant docs. Inspect the existing project before changing it. Adapt the template to the actual stack and requirements; do not blindly overwrite existing conventions. Identify the applicable skills under .agents/skills and follow their instructions. Keep secrets out of files and logs. Use least-privilege credentials and short-lived identity where supported. Propose a plan and acceptance criteria, implement on a feature branch, run relevant tests and security checks, and open a pull request with evidence. Do not bypass branch protections, approve your own PR, expose secrets, or deploy destructive changes without explicit human approval.
+Set up this repository using the Repo Template engineering contract. First read AGENTS.md, README.md, CONTRIBUTING.md, SECURITY.md and the relevant platform standards. Inspect the existing project before changing it. Identify the real requirements, data classification, trust boundaries, hosting model and operational constraints. Select only the Azure, Azure SQL, GitHub and Supabase capabilities the project needs; do not add services or agents without a justified requirement. Define acceptance criteria and a threat model. Use least-privilege identities, short-lived credentials and protected environments. For agentic work, define bounded tools, budgets, stop conditions and human approval points. Implement on a feature branch, run relevant tests and security checks, record evidence, and open a pull request. Never expose secrets, bypass branch protections, self-approve changes or deploy destructive/production changes without explicit human approval.
 ```
 
-## Start here
+## Agentic software delivery
 
-- [Agentic AI ways of working](agentic/ways-of-working.md) — lifecycle, human/agent responsibilities, review, release, security, and retrospectives.
+- [Agentic engineering practices](agentic/agentic-engineering-practices.md) — task contracts, trust boundaries, MCP, skills, multi-agent work, evaluations and human accountability.
+- [Agentic AI ways of working](agentic/ways-of-working.md) — lifecycle, responsibilities, review, release, security and retrospectives.
+- [Agentic SDLC](agentic/sdlc.md) — plan, build, verify, release and observe.
+- [AI agent security testing](security/ai-agent-security-testing.md) — prompt injection, tool misuse, permissions and regression evaluation.
+
+## Engineering and operations
+
 - [Use the template](engineering/using-the-template.md) — create a repository from this template or retrofit an existing repository safely.
-- [Make this your repo template](engineering/make-this-your-repo-template.md) — GitHub CLI setup, agent prompt with copy control, and optional MCP setup.
-- [GitHub CLI and secret management](engineering/github-cli-and-secret-management.md) — secure auth, Key Vault, Doppler, expiry and rotation.
-- [Vercel, Node.js and AI Gateway](cloud/vercel-nodejs-ai-gateway.md) — Node.js setup, AI SDK, gateway and production security.
-- [Repository settings and GitHub features](engineering/github-settings-and-features.md) — recommended settings, Pages, Discussions, security, automation, and governance.
-
-## Engineering
-
 - [Git workflow](engineering/git-workflow.md)
-- [Agentic SDLC](agentic/sdlc.md)
+- [GitHub Actions best practices](engineering/github-actions-best-practices.md)
+- [GitHub CLI and secret management](engineering/github-cli-and-secret-management.md)
+- [MCP and agent skills](engineering/mcp-and-agent-skills.md)
 - [Security guide](security/guide.md)
 - [Privacy, governance and security](security/privacy-governance-and-security.md)
-- [Foundry Local and Ollama](cloud/local-llm-platforms.md)
-- [Accessibility](quality/accessibility.md)
-- [Architecture decisions](decisions/)
+- [Architecture decisions](decisions/README.md)
 
-## How to use this documentation
+## Design principle
 
-Read the relevant guidance, then adapt it to the actual project. This repository is a starter template, not a mandate to enable every feature in every derived repository. Keep only the controls that fit the project's risk, team size, hosting model, and delivery needs.
-
-For code changes, use GitHub Issues for work that needs tracking and Pull Requests for reviewable changes. Use GitHub Discussions for questions, proposals, and community conversations that do not need to become tracked work.
+This repository is a starter standard, not a mandate to enable every feature in every derived repository. Prefer deterministic code for deterministic work; introduce agents where reasoning and adaptive orchestration add value. Keep architecture, permissions and operations understandable. Every production capability must have a named owner, observable behaviour, recovery path and verifiable security boundary.
 
 [Open the source repository](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz) · [Discussions](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/discussions)

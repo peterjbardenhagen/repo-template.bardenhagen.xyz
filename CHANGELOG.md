@@ -3,6 +3,12 @@
 ## [Unreleased]
 
 ### Added
+- Publish documentation as rendered HTML with directory URLs, canonical metadata, sitemap and robots.txt.
+- Add a static-site container build, source revision dates, responsive UI styling and strict rendered-link checks.
+- Add documentation-site SEO, accessibility, performance and release-quality standards.
+
+### Changed
+- Redirect legacy Markdown page URLs to rendered HTML routes and refresh the agentic SDLC guidance.
 - Added October 2026 GitHub recommendations for rulesets, PR freshness, agentic workflows, MCP governance, security automation, and safe AI-assisted engineering.
 - Five-phase Agentic AI SDLC mapping, branch/commit provenance conventions, and phased dynamic harness roadmap.
 - GitHub control-plane index, path-specific instructions, Architect/Developer/Reviewer/SecOps role prompts, and structured issue templates.

@@ -1,21 +1,31 @@
 site_name: Repo Template — Agentic AI SDLC
-site_description: Practical standards for agentic software delivery, engineering, security, and repository governance.
-site_url: https://peterjbardenhagen.github.io/repo-template.bardenhagen.xyz/
+site_description: Enterprise engineering standards and agentic software delivery guidance for Azure, Azure SQL, GitHub Personal and Enterprise, and Supabase.
+site_author: Peter Bardenhagen
+site_url: https://repo-template.bardenhagen.xyz/
 repo_url: https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz
 repo_name: peterjbardenhagen/repo-template.bardenhagen.xyz
 edit_uri: edit/main/docs/
-
 docs_dir: docs
 site_dir: site
+use_directory_urls: true
+strict: true
+exclude_docs: |
+  status/blockers.md
+  status/handoff.md
 
 theme:
   name: material
+  custom_dir: docs/overrides
   language: en
   features:
     - navigation.instant
+    - navigation.instant.progress
     - navigation.sections
     - navigation.top
     - navigation.footer
+    - navigation.tabs
+    - navigation.path
+    - toc.follow
     - search.suggest
     - search.highlight
     - content.action.edit
@@ -35,8 +45,17 @@ theme:
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
+  font:
+    text: Inter
+    code: JetBrains Mono
+
+extra_css:
+  - assets/stylesheets/extra.css
+extra_javascript:
+  - assets/javascripts/mermaid-init.mjs
 
 markdown_extensions:
+  - meta
   - admonition
   - attr_list
   - def_list
@@ -51,37 +70,60 @@ markdown_extensions:
 
 plugins:
   - search
+  - git-revision-date-localized:
+      type: date
+      fallback_to_build_date: true
 
 extra:
+  generator: false
   social:
     - icon: fontawesome/solid/globe
       link: https://peter.bardenhagen.xyz/
       name: Peter Bardenhagen — profile
+    - icon: fontawesome/brands/github
+      link: https://github.com/peterjbardenhagen
+      name: GitHub
     - icon: fontawesome/brands/linkedin
       link: https://au.linkedin.com/in/peterbardenhagen
       name: Peter Bardenhagen on LinkedIn
 
+copyright: Copyright &copy; 2026 Peter Bardenhagen. Documentation is maintained in the public GitHub template.
+
 nav:
   - Home: index.md
-  - Agentic AI:
+  - Agentic Engineering:
+      - Practices and governance: agentic/agentic-engineering-practices.md
       - Ways of working: agentic/ways-of-working.md
       - Agentic SDLC: agentic/sdlc.md
+      - Diagramming standard: agentic/diagramming-standard.md
+      - Skills catalogue: agentic/skills-catalogue.md
       - Dynamic harness roadmap: agentic/ultimate-agentic-harness-roadmap.md
       - End-to-end SDLC: agentic/e2e-sdlc.md
       - Spec-driven development: agentic/spec-driven-development.md
       - Agent tooling: agentic/agent-tooling.md
       - Development environments: agentic/environments.md
       - AI routing: agentic/9router.md
+  - Cloud and data:
+      - Azure engineering: cloud/azure-engineering-standard.md
+      - Microsoft Foundry: cloud/microsoft-foundry.md
+      - Azure SQL: data/azure-sql-engineering-standard.md
+      - Supabase: data/supabase-engineering-standard.md
+      - Local LLM platforms: cloud/local-llm-platforms.md
+      - Enterprise AI platforms: cloud/enterprise-ai-platforms.md
+      - Vercel, Node.js and AI Gateway: cloud/vercel-nodejs-ai-gateway.md
+  - GitHub:
+      - Personal and Enterprise: engineering/github-personal-and-enterprise.md
+      - GitHub CLI and secret management: engineering/github-cli-and-secret-management.md
+      - GitHub settings and features: engineering/github-settings-and-features.md
+      - GitHub Actions best practices: engineering/github-actions-best-practices.md
+      - GitHub standards: engineering/github-standards.md
+      - GitHub recommendations: engineering/github-recommendations-2026.md
+      - Git workflow: engineering/git-workflow.md
   - Engineering:
       - Template adoption: engineering/using-the-template.md
       - Make this your repo template: engineering/make-this-your-repo-template.md
-      - GitHub CLI and secret management: engineering/github-cli-and-secret-management.md
-      - GitHub settings and features: engineering/github-settings-and-features.md
       - Agent-framework-agnostic development: engineering/agent-framework-agnostic.md
       - MCP and agent skills: engineering/mcp-and-agent-skills.md
-      - GitHub Actions best practices: engineering/github-actions-best-practices.md
-      - GitHub standards: engineering/github-standards.md
-      - Git workflow: engineering/git-workflow.md
       - Architecture: engineering/architecture.md
       - Repository architecture overview: architecture.md
       - CI/CD: engineering/ci-cd.md
@@ -98,15 +140,17 @@ nav:
       - Incident response: security/incident-response.md
       - Supply chain: security/supply-chain.md
       - Vercel OIDC: security/vercel-oidc.md
+  - Product experience:
+      - Brand guidelines: marketing/brand-guidelines.md
+      - Website standards: marketing/standards.md
+      - Marketing website template: marketing/template.md
+      - Website polishing checklist: website-polishing-standards.md
   - Quality:
       - Accessibility: quality/accessibility.md
       - SEO: quality/seo.md
+      - Documentation website standard: quality/documentation-site-standard.md
       - WCAG AA standards: wcag-aa-standards.md
       - Web standards: web-standards.md
-  - Cloud and AI:
-      - Microsoft Foundry: cloud/microsoft-foundry.md
-      - Local LLM platforms: cloud/local-llm-platforms.md
-      - Vercel, Node.js and AI Gateway: cloud/vercel-nodejs-ai-gateway.md
   - Architecture decisions:
       - Overview: decisions/README.md
       - ADR-000 Agentic SDLC: decisions/ADR-000-agentic-sdlc-standard.md

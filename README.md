@@ -1,10 +1,10 @@
 # Repo Template — AI Agentic SDLC
 
-**Version:** 3.0.0 · **Last updated:** 14 October 2026 · [Changelog](CHANGELOG.md)
+**Version:** 3.1.0 · **Last updated:** 8 December 2026 · [Changelog](CHANGELOG.md)
 
 **Maintainer:** [Peter Bardenhagen — profile](https://peter.bardenhagen.xyz/) · [LinkedIn](https://au.linkedin.com/in/peterbardenhagen)
 
-**Use this template:** [Create a repository and copy the agent prompt](https://peterjbardenhagen.github.io/repo-template.bardenhagen.xyz/engineering/make-this-your-repo-template/)
+**Use this template:** [Create a repository and copy the agent prompt](https://repo-template.bardenhagen.xyz/engineering/make-this-your-repo-template/)
 
 ## Start here
 
@@ -18,7 +18,7 @@ Read in this order:
 
 | Folder | What's in it |
 |---|---|
-| [docs/agentic/](docs/agentic/) | Agentic SDLC, end-to-end SDLC, spec-driven development, agent tooling, dev environments, AI routing |
+| [docs/agentic/](docs/agentic/) | Agentic SDLC, diagrams, canonical skill catalogue, end-to-end SDLC, spec-driven development, agent tooling and AI routing |
 | [Agentic AI ways of working](docs/agentic/ways-of-working.md) | End-to-end lifecycle, human/agent responsibilities, GitHub team model, review, release, security, definition of done, retrospectives |
 | [Dynamic Agentic Development Harness roadmap](docs/agentic/ultimate-agentic-harness-roadmap.md) | Phased evolution: MCP context, deterministic guardrails, evals, specialist agents and permission-aware memory |
 | [Repository architecture overview](docs/architecture.md) | Control-plane diagram, trust boundaries and project-specific architecture checklist |
@@ -29,10 +29,17 @@ Read in this order:
 | [GitHub CLI and secret management](docs/engineering/github-cli-and-secret-management.md) | Secure CLI authentication, Azure Key Vault, Doppler and credential rotation |
 | [Vercel, Node.js and AI Gateway](docs/cloud/vercel-nodejs-ai-gateway.md) | Vercel deployment, Node.js and provider-neutral AI integration |
 | [Privacy, governance and security](docs/security/privacy-governance-and-security.md) | Privacy by design, data classification, Australian guidance and AI controls |
+| [Azure engineering standard](docs/cloud/azure-engineering-standard.md) | Azure landing zones, Entra identity, Key Vault, networking, IaC, OIDC and operations |
+| [Azure SQL engineering standard](docs/data/azure-sql-engineering-standard.md) | Azure SQL architecture, migrations, security, performance, backups and CI/CD |
+| [GitHub Personal and Enterprise](docs/engineering/github-personal-and-enterprise.md) | Personal account security, Enterprise governance, Actions, runners and supply-chain controls |
+| [Supabase engineering standard](docs/data/supabase-engineering-standard.md) | PostgreSQL, RLS, Auth, Storage, Edge Functions, migrations and MCP |
+| [Agentic engineering practices](docs/agentic/agentic-engineering-practices.md) | Bounded agents, MCP, skills, multi-agent orchestration, evaluation and human approval |
+| [Canonical agent skills](agents/skills/README.md) | One maintained library for agentic engineering, Azure, .NET, Python, Supabase, GitHub, safe cleanup, coding, testing, diagramming, UI/UX and standards |
+| [Diagramming standard](docs/agentic/diagramming-standard.md) | Choose Mermaid, Excalidraw or Figma for the right job |
 | [docs/cloud/](docs/cloud/) | Enterprise AI platforms: Microsoft Foundry / Azure, Amazon Bedrock, Vertex AI / Gemini |
 | [docs/engineering/](docs/engineering/) | Architecture, components, git workflow, GitHub standards, CI/CD, versioning, template guide, productised Agile delivery |
 | [docs/security/](docs/security/) | Security guide, compliance, incident response, supply chain, Vercel OIDC |
-| [docs/quality/](docs/quality/) | Accessibility and SEO |
+| [docs/quality/](docs/quality/) | Accessibility, SEO and documentation-site quality standards |
 | [docs/marketing/](docs/marketing/) | Marketing standards, template and brand guidelines |
 | [docs/project/](docs/project/) | Project context and capabilities (fill these in for your project) |
 | [docs/status/](docs/status/) | Agent working state: progress, handoff, blockers |
@@ -421,7 +428,7 @@ This template integrates with orchestration platforms or kanban boards:
 │   │   ├── devops.md
 │   │   ├── ux.md
 │   │   └── analyst.md
-│   ├── skills/                  # Repeatable Claude Code skills
+│   ├── skills/                  # Thin adapters; first-party skills live in agents/skills/
 │   │   ├── template-uplift/     # Promote fixes back into the template
 │   │   └── ponytail/            # YAGNI-first prompt injection
 │   └── settings.json            # Permission defaults
@@ -478,7 +485,7 @@ This template integrates with orchestration platforms or kanban boards:
 │   ├── wcag-aa-standards.md     # Accessibility standards
 │   └── 9router-integration.md   # 9Router AI gateway setup
 │
-├── rules/                       # Role-based agent skill files
+├── rules/                       # Role-based agent instructions (reference canonical skills)
 │   ├── README.md                # Role index
 │   ├── 01-architect.md          # Architecture agent
 │   ├── 02-coder.md              # Implementation agent
@@ -679,73 +686,30 @@ bash scripts/propagate-template.sh /path/to/downstream-repo
 
 ---
 
-## 9. GitHub Repo Hygiene
+## 9. GitHub Repository Hygiene
 
-Keep the repository tidy with the built-in cleanup skills and runbook.
+Repository cleanup is audit-first and non-destructive. First-party skills are centralised under `agents/skills/`.
 
-### Built-in Skills
+### Canonical skills
 
 | Skill | Location | Trigger |
-|-------|----------|---------|
-| `github-auto-merge` | `/agents/skills/github-auto-merge/` | "auto-merge PRs", "resolve conflicts and merge" |
+|---|---|---|
+| `github-cleanup` | `agents/skills/github-cleanup/SKILL.md` | Audit branch hygiene, rulesets, stale resources and propose safe cleanup |
+| `github-auto-merge` | `agents/skills/github-auto-merge/SKILL.md` | Sweep open PRs: verify, approve where allowed, merge, clean up landed branches |
+| `template-uplift` | `agents/skills/template-uplift/SKILL.md` | Promote a reusable improvement into this template |
 
-`github-cleanup` and `pr-auto-merge` are superseded by `github-auto-merge` and are not carried over. All 19 curated skills live in `/agents/skills/` (see `agents/skills/README.md`); the old `.agents/skills/` location is a legacy mirror pending a deletion pass.
+The legacy `.kilo/skills/github-cleanup` and `pr-auto-merge` are superseded: the canonical tree now carries a new audit-first `github-cleanup` skill and the `github-auto-merge` sweep skill. All 32 curated skills live in `/agents/skills/` (see `agents/skills/README.md`); the old `.agents/skills/` location is a legacy mirror pending a deletion pass.
 
-### Cleanup Checklist
+### Safe cleanup checklist
 
-Run this checklist at the start of any session or on a schedule:
+1. Inspect the configured default branch, rulesets, protected branches, open PRs, releases and deployments.
+2. Inventory legacy and stale branches; check unique commits, open PR dependencies and deployment references.
+3. Classify candidates as protected, active, PR-linked, merged-and-stale, unmerged or unknown.
+4. Prepare a proposed action list with exact refs, SHAs, dependencies and recovery plan.
+5. Obtain explicit approval before renaming branches, merging, deleting refs, closing issues/PRs or changing repository settings.
+6. Perform one approved change at a time, preserve a backup ref and verify after each operation.
 
-1. **Ensure `main` is the default branch**
-   ```bash
-   gh repo view --json defaultBranchRef --jq '.defaultBranchRef.name'
-   ```
-   If it is not `main`, rename it:
-   ```bash
-   git branch -m <OLD> main
-   git push origin main
-   gh repo edit --default-branch main
-   git push origin --delete <OLD>
-   ```
-
-2. **Merge legacy branches into `main`**
-   ```bash
-   git ls-remote --heads origin | awk '{print $2}' | grep -Ei 'refs/heads/(master|Master|Mai)$'
-   ```
-   For each legacy branch:
-   ```bash
-   git checkout main && git pull origin main
-   git merge origin/<LEGACY> --no-commit --no-ff
-   git add -A && git commit -m "Merge <LEGACY> into main"
-   git push origin main
-   git push origin --delete <LEGACY>
-   ```
-
-3. **Delete stale merged branches**
-   ```bash
-   git branch -r --merged main | grep -vE 'origin/(main|HEAD)' | sed 's/origin\///' | xargs -I{} git push origin --delete {}
-   ```
-
-4. **Close stale issues and PRs**
-   ```bash
-   gh issue list --state open --label stale --limit 50
-   gh pr list --state open --label stale --limit 50
-   ```
-   Review and close anything that has gone quiet.
-
-5. **Verify the repo is clean**
-   ```bash
-   git status -sb
-   git stash list
-   git worktree list
-   ```
-
-### Automation
-
-- `scripts/commit-and-clean.sh` — lint, test, commit, and tidy in one step.
-- `CLEANUP.md` — project-specific cleanup runbook with repo inventory and progress.
-
----
-
+**Never** self-approve or auto-merge PRs, blindly accept one side of a conflict, disable branch protection, force-push, or delete branches based only on age. If the state is ambiguous, stop and report it.
 
 ## 10. GitHub Recommendations
 

@@ -1,3 +1,11 @@
+---
+title: Repository template guide
+description: How to adopt, configure and operate the reusable engineering repository template.
+status: active
+last_updated: 2026-12-08
+owner: repository-maintainers
+---
+
 # Template guide
 
 ## Getting started
@@ -696,12 +704,12 @@ The direction that decays if it is not deliberate.
 When a fix lands in a project and the cause would recur elsewhere, invoke the
 skill: it attaches the template repo, generalises the fix, places it, adds an
 enforcement check, and opens a draft PR. See
-[`.claude/skills/template-uplift/SKILL.md`](../../.claude/skills/template-uplift/SKILL.md).
+[`.claude/skills/template-uplift/SKILL.md`](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/.claude/skills/template-uplift/SKILL.md).
 
 #### Route B — the uplift issue form (asynchronous)
 
 When you notice it but cannot act now, open a
-[template uplift issue](../../../../issues/new?template=template_uplift.yml). It
+[template uplift issue](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/issues/new?template=template_uplift.yml). It
 requires the failure mode, the generalised rule, a destination, and an
 enforcement check — the same discipline the skill applies, captured while it is
 fresh.

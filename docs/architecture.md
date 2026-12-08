@@ -1,3 +1,11 @@
+---
+title: Repository architecture overview
+description: The reusable engineering control plane, trust boundaries, canonical skills and project-specific architecture guidance.
+status: active
+last_updated: 2026-12-08
+owner: repository-maintainers
+---
+
 # Repository Architecture Overview
 
 This is the concise entry point to the repository's engineering control plane, not a claim about any consuming application's runtime. Projects created from this template should extend it with their actual components and data flows.
@@ -17,6 +25,24 @@ flowchart LR
     Main --> Release[Approved release/deployment]
     Release --> Feedback[Monitoring and retrospective]
     Feedback --> Context
+```
+
+## Agentic engineering control plane
+
+The canonical first-party skill library is in `agents/skills/`. Context7 supplies current vendor documentation at task time; it is not a second copy of repository policy.
+
+```mermaid
+flowchart TB
+    Human[Human owner and approval] --> Contract[AGENTS.md task contract]
+    Contract --> Skills[agents/skills domain workflows]
+    Contract --> Context7[Context7 current vendor documentation]
+    Contract --> MCP[Scoped MCP tools]
+    Skills --> Verify[Independent verification]
+    Context7 --> Verify
+    MCP --> Verify
+    Verify --> Gate[Review and release gate]
+    Gate --> Observe[Observe and improve]
+    Observe --> Contract
 ```
 
 ## Key components

@@ -1,0 +1,48 @@
+name: Documentation site
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-site-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-smoke-test:
+    name: Build and smoke-test rendered documentation
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout full history for accurate page revision dates
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build production image (strict docs, links and Mermaid syntax)
+        run: docker build --pull --build-arg REQUIRE_GIT_DATES=true --tag repo-template-docs:test .
+      - name: Start site
+        run: docker run --detach --rm --name repo-template-docs -p 127.0.0.1:8080:3000 repo-template-docs:test
+      - name: Verify HTML routes, redirects, sitemap and robots
+        run: |
+          set -euo pipefail
+          trap 'docker stop repo-template-docs >/dev/null 2>&1 || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8080/healthz >/dev/null; then break; fi
+            sleep 2
+          done
+          curl --fail --silent --show-error http://127.0.0.1:8080/ > /tmp/home.html
+          grep -q '<html' /tmp/home.html
+          curl --fail --silent --show-error http://127.0.0.1:8080/engineering/template-guide/ > /tmp/template-guide.html
+          curl --fail --silent --show-error http://127.0.0.1:8080/agentic/sdlc/ > /tmp/sdlc.html
+          grep -q 'Last updated' /tmp/template-guide.html
+          grep -q 'Last updated' /tmp/sdlc.html
+          curl --fail --silent --show-error http://127.0.0.1:8080/sitemap.xml | grep -q 'https://repo-template.bardenhagen.xyz/'
+          curl --fail --silent --show-error http://127.0.0.1:8080/robots.txt | grep -q 'Sitemap:'
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8080/engineering/template-guide.md)" = "308"
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8080/agentic/sdlc.md)" = "308"

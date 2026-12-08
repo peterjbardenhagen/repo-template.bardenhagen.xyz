@@ -1,32 +1,24 @@
-# Use an official Node runtime. Override the major version to match the target project.
-FROM node:26-alpine AS base
-
-RUN apk add --no-cache jq
-WORKDIR /app
-
-# Copy the repository first: package*.json is optional in this multi-stack template.
+# Build and validate the static documentation site.
+FROM python:3.13-alpine AS docs-build
+WORKDIR /src
+RUN apk add --no-cache git
+COPY requirements-docs.txt .
+RUN pip install --no-cache-dir -r requirements-docs.txt
 COPY . .
+ARG REQUIRE_GIT_DATES=false
+RUN mkdocs build --strict \
+    && REQUIRE_GIT_DATES=$REQUIRE_GIT_DATES python scripts/add-page-freshness.py site \
+    && REQUIRE_GIT_DATES=$REQUIRE_GIT_DATES python scripts/test-docs-site.py site \
+    && python scripts/test-mermaid.py docs
 
-# Install production dependencies only when a Node manifest exists.
-RUN if [ -f package.json ]; then \
-      if [ -f package-lock.json ]; then npm ci --omit=dev; \
-      else npm install --omit=dev; fi; \
-    else echo "No package.json found; skipping npm dependency installation"; fi
-
-# Run the build script when supplied. Keep a minimal health-serving entry point
-# for an otherwise empty starter template so the image remains runnable.
-RUN if [ -f package.json ] && jq -e '.scripts.build' package.json >/dev/null 2>&1; then npm run build; fi \
-    && if [ ! -f dist/index.js ]; then \
-         mkdir -p dist; \
-         printf '%s\n' 'const http = require("node:http");' 'const server = http.createServer((_req, res) => { res.writeHead(200, { "content-type": "text/plain; charset=utf-8" }); res.end("Template container is running\\n"); });' 'server.listen(process.env.PORT || 3000, "0.0.0.0");' > dist/index.js; \
-       fi
-
-FROM node:26-alpine AS production
-ENV NODE_ENV=production
+# Serve only the generated HTML and static assets.
+FROM node:26-alpine AS runtime
+ENV NODE_ENV=production PORT=3000
 WORKDIR /app
-
-# Copy the complete prepared application; no optional paths are assumed.
-COPY --from=base --chown=node:node /app /app
+COPY --from=docs-build --chown=node:node /src/site ./site
+COPY --chown=node:node server.js ./server.js
+COPY --from=docs-build /src/scripts/test-server.mjs /tmp/test-server.mjs
+RUN node --check server.js && node /tmp/test-server.mjs
 USER node
 EXPOSE 3000
-CMD ["node", "dist/index.js"]
+CMD ["node", "server.js"]
