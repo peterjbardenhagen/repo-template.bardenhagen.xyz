@@ -19,7 +19,25 @@ flowchart LR
     Feedback --> Context
 ```
 
-## Agentic engineering control plane\n\nThe canonical first-party skill library is in \\`agents/skills/\\`. Context7 supplies current vendor documentation at task time; it is not a second copy of repository policy.\n\n\\`mermaid\\`\n\n## Key components
+## Agentic engineering control plane
+
+The canonical first-party skill library is in `agents/skills/`. Context7 supplies current vendor documentation at task time; it is not a second copy of repository policy.
+
+```mermaid
+flowchart TB
+    Human[Human owner and approval] --> Contract[AGENTS.md task contract]
+    Contract --> Skills[agents/skills domain workflows]
+    Contract --> Context7[Context7 current vendor documentation]
+    Contract --> MCP[Scoped MCP tools]
+    Skills --> Verify[Independent verification]
+    Context7 --> Verify
+    MCP --> Verify
+    Verify --> Gate[Review and release gate]
+    Gate --> Observe[Observe and improve]
+    Observe --> Contract
+```
+
+## Key components
 
 | Component | Purpose | Source of truth |
 |---|---|---|
