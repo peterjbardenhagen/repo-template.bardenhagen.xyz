@@ -1,3 +1,11 @@
+---
+title: Azure SQL engineering standard
+description: Architecture, migration, security, performance, resilience and operations for Azure SQL workloads.
+status: active
+last_updated: 2026-12-08
+owner: repository-maintainers
+---
+
 # Azure SQL engineering standard
 
 Use Azure SQL Database or Azure SQL Managed Instance when the workload benefits from the SQL Server engine and managed Azure operations. Choose the deployment option against compatibility, networking, operational control, availability and cost requirements. Do not assume Managed Instance is required for every SQL Server migration.
