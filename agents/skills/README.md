@@ -53,7 +53,7 @@ consolidation.
 | [Engineering standards](standards/SKILL.md) | Apply architecture, security, privacy, accessibility and delivery standards |
 | [Supabase engineering](supabase/SKILL.md) | Engineer PostgreSQL, RLS, Auth, Storage, Functions and migrations |
 | [Template uplift](template-uplift/SKILL.md) | Promote reusable improvements into this template safely |
-| [Testing and quality](testing/SKILL.md) | Design risk-based tests and reproducible quality gates |
+| [Testing and quality](testing/SKILL.md) | Design risk-based tests, agent evaluations, regression suites and reproducible quality gates |
 | [UI/UX and accessibility](ui-ux/SKILL.md) | Research, design, implement and evaluate usable interfaces |
 | [UI/UX pro-max](ui-ux-pro-max/SKILL.md) | UI/UX design at maximum depth |
 | [UX copy](ux-copy/SKILL.md) | UX writing and microcopy |
