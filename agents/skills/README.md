@@ -8,6 +8,8 @@ All agents and IDE integrations should load the relevant `SKILL.md` from here. D
 
 | Skill | Trigger / outcome |
 |---|---|
+| [Template uplift](template-uplift/SKILL.md) | Promote reusable improvements into this template safely |
+| [GitHub cleanup](github-cleanup/SKILL.md) | Audit and plan repository cleanup without destructive defaults |
 | [Agentic engineering](agentic-engineering/SKILL.md) | Govern multi-agent delivery, MCP, evaluation, budgets and approvals |
 | [Azure architecture](azure-architecture/SKILL.md) | Design and review secure, resilient, governed Azure workloads |
 | [Azure SQL](azure-sql/SKILL.md) | Design, migrate, secure and operate Azure SQL data platforms |
