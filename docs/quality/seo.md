@@ -1,3 +1,11 @@
+---
+title: Technical SEO standard
+description: Technical SEO, crawlability, metadata, sitemap, canonical URLs and search discoverability for documentation websites.
+status: active
+last_updated: 2026-12-08
+owner: repository-maintainers
+---
+
 # Technical SEO and documentation discoverability standard
 
 This standard applies to the public documentation website generated from the repository. Optimise for people first: clear information architecture, fast and accessible pages, accurate metadata and crawlable canonical URLs. Do not use keyword-density targets, doorway pages or thin duplicate content.
