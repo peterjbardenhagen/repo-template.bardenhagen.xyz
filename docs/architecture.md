@@ -1,3 +1,11 @@
+---
+title: Repository architecture overview
+description: The reusable engineering control plane, trust boundaries, canonical skills and project-specific architecture guidance.
+status: active
+last_updated: 2026-12-08
+owner: repository-maintainers
+---
+
 # Repository Architecture Overview
 
 This is the concise entry point to the repository's engineering control plane, not a claim about any consuming application's runtime. Projects created from this template should extend it with their actual components and data flows.
