@@ -1,5 +1,5 @@
 site_name: Repo Template — Agentic AI SDLC
-site_description: Practical standards for agentic software delivery, engineering, security, and repository governance.
+site_description: Enterprise-ready engineering standards for Azure, GitHub, Supabase and secure agentic software delivery.
 site_url: https://peterjbardenhagen.github.io/repo-template.bardenhagen.xyz/
 repo_url: https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz
 repo_name: peterjbardenhagen/repo-template.bardenhagen.xyz
@@ -16,6 +16,7 @@ theme:
     - navigation.sections
     - navigation.top
     - navigation.footer
+    - navigation.tabs
     - search.suggest
     - search.highlight
     - content.action.edit
@@ -63,7 +64,8 @@ extra:
 
 nav:
   - Home: index.md
-  - Agentic AI:
+  - Agentic Engineering:
+      - Practices and governance: agentic/agentic-engineering-practices.md
       - Ways of working: agentic/ways-of-working.md
       - Agentic SDLC: agentic/sdlc.md
       - Dynamic harness roadmap: agentic/ultimate-agentic-harness-roadmap.md
@@ -72,16 +74,25 @@ nav:
       - Agent tooling: agentic/agent-tooling.md
       - Development environments: agentic/environments.md
       - AI routing: agentic/9router.md
-  - Engineering:
-      - Template adoption: engineering/using-the-template.md
-      - Make this your repo template: engineering/make-this-your-repo-template.md
+  - Cloud and data:
+      - Azure engineering: cloud/azure-engineering-standard.md
+      - Microsoft Foundry: cloud/microsoft-foundry.md
+      - Azure SQL: data/azure-sql-engineering-standard.md
+      - Supabase: data/supabase-engineering-standard.md
+      - Local LLM platforms: cloud/local-llm-platforms.md
+      - Vercel, Node.js and AI Gateway: cloud/vercel-nodejs-ai-gateway.md
+  - GitHub:
+      - Personal and Enterprise: engineering/github-personal-and-enterprise.md
       - GitHub CLI and secret management: engineering/github-cli-and-secret-management.md
       - GitHub settings and features: engineering/github-settings-and-features.md
-      - Agent-framework-agnostic development: engineering/agent-framework-agnostic.md
-      - MCP and agent skills: engineering/mcp-and-agent-skills.md
       - GitHub Actions best practices: engineering/github-actions-best-practices.md
       - GitHub standards: engineering/github-standards.md
       - Git workflow: engineering/git-workflow.md
+  - Engineering:
+      - Template adoption: engineering/using-the-template.md
+      - Make this your repo template: engineering/make-this-your-repo-template.md
+      - Agent-framework-agnostic development: engineering/agent-framework-agnostic.md
+      - MCP and agent skills: engineering/mcp-and-agent-skills.md
       - Architecture: engineering/architecture.md
       - Repository architecture overview: architecture.md
       - CI/CD: engineering/ci-cd.md
@@ -103,10 +114,6 @@ nav:
       - SEO: quality/seo.md
       - WCAG AA standards: wcag-aa-standards.md
       - Web standards: web-standards.md
-  - Cloud and AI:
-      - Microsoft Foundry: cloud/microsoft-foundry.md
-      - Local LLM platforms: cloud/local-llm-platforms.md
-      - Vercel, Node.js and AI Gateway: cloud/vercel-nodejs-ai-gateway.md
   - Architecture decisions:
       - Overview: decisions/README.md
       - ADR-000 Agentic SDLC: decisions/ADR-000-agentic-sdlc-standard.md
