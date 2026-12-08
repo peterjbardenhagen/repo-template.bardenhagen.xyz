@@ -1,3 +1,11 @@
+---
+title: Agentic engineering practices
+description: Governance, task contracts, safe autonomy, evaluations and human accountability for AI-assisted software delivery.
+status: active
+last_updated: 2026-12-08
+owner: repository-maintainers
+---
+
 # Agentic engineering practices
 
 Agentic engineering is a governed way to deliver software with agents that can plan, inspect, use tools, change code and evaluate outcomes. It is not unrestricted autonomy. Use deterministic software for deterministic work and agents where reasoning, ambiguity or adaptive tool selection adds measurable value.
