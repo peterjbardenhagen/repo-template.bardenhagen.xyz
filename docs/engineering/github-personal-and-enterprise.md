@@ -1,3 +1,11 @@
+---
+title: GitHub Personal and Enterprise standard
+description: Secure GitHub account, organisation, Enterprise, Actions, runners and supply-chain governance.
+status: active
+last_updated: 2026-12-08
+owner: repository-maintainers
+---
+
 # GitHub Personal and Enterprise engineering standard
 
 GitHub is the system of record for source, issues, pull requests, reviews, automation and release evidence. Apply controls proportionate to the account and organisation model; do not confuse a personal account's capabilities with organisation- or Enterprise-plan controls.
