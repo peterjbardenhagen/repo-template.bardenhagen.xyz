@@ -10,6 +10,28 @@ owner: repository-maintainers
 
 This template is agent-framework agnostic. `AGENTS.md` is the shared operating contract; [`agents/skills/`](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/tree/main/agents/skills) is the single source of truth for first-party skills.
 
+## Structured documentation metadata
+
+Every maintained engineering standard, guide and catalogue page must begin with YAML frontmatter:
+
+```yaml
+---
+title: Human-readable page title
+description: Concise, accurate summary for search and agent discovery.
+status: active
+last_updated: YYYY-MM-DD
+owner: team-or-role
+---
+```
+
+- `title`: unique page title, sentence case where appropriate.
+- `description`: accurate summary of the page's actual content; do not keyword-stuff.
+- `status`: one of `draft`, `active`, `deprecated` or `archived`.
+- `last_updated`: date of the latest substantive content review in ISO 8601 date format. This is a human-maintained review date; the website separately displays the latest Git source modification date.
+- `owner`: accountable team or role, not an invented individual.
+
+Update `last_updated` when the content is materially reviewed, not for spelling-only or generated-output changes. Retired guidance must link to its replacement where one exists. CI validates required metadata for maintained pages.
+
 ## Agents, skills, instructions and hooks
 
 | Mechanism | Purpose | Ownership |
