@@ -49,7 +49,7 @@ theme:
 extra_css:
   - assets/stylesheets/extra.css
 extra_javascript:
-  - assets/javascripts/mermaid-init.js
+  - assets/javascripts/mermaid-init.mjs
 
 markdown_extensions:
   - meta
