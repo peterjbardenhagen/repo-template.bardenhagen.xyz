@@ -52,6 +52,16 @@ Build in strict mode and validate:
 - Metadata, accessibility, responsive layout and security headers are checked.
 - The preview is reviewed before production promotion.
 
+## Documentation toolchain lifecycle
+
+The current site uses pinned MkDocs and Material for MkDocs versions. The Material for MkDocs build emits an upstream end-of-life notice for **5 May 2027**, with Zensical identified by its maintainers as the successor.
+
+- Keep the current pinned toolchain stable while it remains supported.
+- Evaluate Zensical compatibility and migration effort before March 2027.
+- Validate theme overrides, plugins, Markdown extensions, search, sitemap, revision dates and Mermaid rendering before switching.
+- Do not upgrade or migrate the documentation generator without a preview build and full route/accessibility/SEO regression checks.
+- Keep the Markdown source format and public URL contract stable across any migration.
+
 ## Ownership
 
 The repository is the source of truth for documentation. The deployed website is a generated artefact and must be reproducible from a reviewed commit.
