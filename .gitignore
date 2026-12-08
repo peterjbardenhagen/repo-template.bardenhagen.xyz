@@ -420,7 +420,6 @@ trivy-cache/
 
 # Local AI environment (do not commit)
 .kilocode/
-.agents/
 
 # Additional environment files (keep safe templates versioned)
 .env.*
