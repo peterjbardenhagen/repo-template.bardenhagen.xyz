@@ -89,7 +89,7 @@ const processedData = useMemo(() => {
 
 ---
 
-## SEO & Meta Data
+## SEO & Meta Data {#seo--meta-data}
 
 ### Meta Tags Template
 ```tsx
@@ -305,7 +305,7 @@ export const LazyComponent = dynamic(() => import('./Component'), {
 
 ---
 
-## Animation & Interactions
+## Animation & Interactions {#animation--interactions}
 
 ### Animation Standards
 ```tsx
@@ -393,7 +393,7 @@ xl: 1280px  // Wide desktops
 
 ---
 
-## Analytics & Tracking
+## Analytics & Tracking {#analytics--tracking}
 
 ### Google Analytics 4 Setup
 ```tsx
