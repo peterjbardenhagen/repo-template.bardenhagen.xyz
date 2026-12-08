@@ -154,18 +154,18 @@ for relative in required_metadata_pages:
         errors.append(f"Missing metadata source page: docs/{relative}")
         continue
     content = source.read_text(encoding="utf-8")
-    match = __import__("re").match(r"^---\\s*\\n(.*?)\\n---\\s*\\n", content, __import__("re").S)
+    match = __import__("re").match(r"^---\s*\n(.*?)\n---\s*\n", content, __import__("re").S)
     if not match:
         errors.append(f"docs/{relative}: missing YAML frontmatter")
         continue
     frontmatter = match.group(1)
     for key in ("title", "description", "status", "last_updated", "owner"):
-        if not __import__("re").search(rf"^{key}:\\s*\\S", frontmatter, __import__("re").M):
+        if not __import__("re").search(rf"^{key}:\s*\S", frontmatter, __import__("re").M):
             errors.append(f"docs/{relative}: missing required frontmatter field '{key}'")
-    status = __import__("re").search(r"^status:\\s*(\\w+)", frontmatter, __import__("re").M)
+    status = __import__("re").search(r"^status:\s*(\w+)", frontmatter, __import__("re").M)
     if status and status.group(1) not in {"draft", "active", "deprecated", "archived"}:
         errors.append(f"docs/{relative}: invalid status '{status.group(1)}'")
-    updated = __import__("re").search(r"^last_updated:\\s*(\\d{4}-\\d{2}-\\d{2})$", frontmatter, __import__("re").M)
+    updated = __import__("re").search(r"^last_updated:\s*(\d{4}-\d{2}-\d{2})$", frontmatter, __import__("re").M)
     if updated is None:
         errors.append(f"docs/{relative}: last_updated must use YYYY-MM-DD")
 
