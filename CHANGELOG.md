@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Fixed
+- Fix homepage Markdown inside HTML card containers by enabling the md_in_html extension.
+- Enable Material icon shortcodes used in documentation cards.
+- Refresh responsive documentation styling, navigation grouping, light/dark palette and maintainer/contribution paths.
+
+
 ### Added
 - Add eval-driven agent capability and regression testing guidance, including multiple grader types, pass@k/pass^k reliability, sandbox/production parity and safeguards against agent self-review blind spots.
 
