@@ -1,3 +1,11 @@
+---
+title: Azure engineering standard
+description: Enterprise Azure architecture, landing zones, identity, networking, security, governance and operations.
+status: active
+last_updated: 2026-12-08
+owner: repository-maintainers
+---
+
 # Azure engineering standard
 
 This standard is the default reference for projects hosted on Microsoft Azure. Select services from requirements and constraints; do not adopt Azure services merely because they are available. Record material choices in ADRs and validate the design against the Azure Well-Architected Framework (reliability, security, cost optimisation, operational excellence and performance efficiency).
