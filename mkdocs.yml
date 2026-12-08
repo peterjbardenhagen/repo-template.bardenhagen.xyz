@@ -134,6 +134,7 @@ nav:
   - Quality:
       - Accessibility: quality/accessibility.md
       - SEO: quality/seo.md
+      - Documentation website standard: quality/documentation-site-standard.md
       - WCAG AA standards: wcag-aa-standards.md
       - Web standards: web-standards.md
   - Architecture decisions:
