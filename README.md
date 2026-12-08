@@ -33,7 +33,9 @@ Read in this order:
 | [Azure SQL engineering standard](docs/data/azure-sql-engineering-standard.md) | Azure SQL architecture, migrations, security, performance, backups and CI/CD |
 | [GitHub Personal and Enterprise](docs/engineering/github-personal-and-enterprise.md) | Personal account security, Enterprise governance, Actions, runners and supply-chain controls |
 | [Supabase engineering standard](docs/data/supabase-engineering-standard.md) | PostgreSQL, RLS, Auth, Storage, Edge Functions, migrations and MCP |
-| [Agentic engineering practices](docs/agentic/agentic-engineering-practices.md) | Bounded agents, MCP, skills, multi-agent orchestration, evaluation and human approval |\n| [Canonical agent skills](agents/skills/README.md) | One maintained library for Azure, .NET, Python, Supabase, GitHub, coding, testing, diagramming, UI/UX and standards |\n| [Diagramming standard](docs/agentic/diagramming-standard.md) | Choose Mermaid, Excalidraw or Figma for the right job |
+| [Agentic engineering practices](docs/agentic/agentic-engineering-practices.md) | Bounded agents, MCP, skills, multi-agent orchestration, evaluation and human approval |
+| [Canonical agent skills](agents/skills/README.md) | One maintained library for Azure, .NET, Python, Supabase, GitHub, coding, testing, diagramming, UI/UX and standards |
+| [Diagramming standard](docs/agentic/diagramming-standard.md) | Choose Mermaid, Excalidraw or Figma for the right job |
 | [docs/cloud/](docs/cloud/) | Enterprise AI platforms: Microsoft Foundry / Azure, Amazon Bedrock, Vertex AI / Gemini |
 | [docs/engineering/](docs/engineering/) | Architecture, components, git workflow, GitHub standards, CI/CD, versioning, template guide, productised Agile delivery |
 | [docs/security/](docs/security/) | Security guide, compliance, incident response, supply chain, Vercel OIDC |
