@@ -68,3 +68,13 @@
     animation-iteration-count: 1 !important;
   }
 }
+
+.page-freshness {
+  margin: 0 0 1.25rem;
+  color: var(--md-default-fg-color--light);
+  font-size: .72rem;
+}
+.page-freshness span {
+  font-weight: 650;
+  color: var(--md-default-fg-color--lightest);
+}
