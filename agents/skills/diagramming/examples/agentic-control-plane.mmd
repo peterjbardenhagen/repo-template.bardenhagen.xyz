@@ -1,0 +1,11 @@
+flowchart TB
+    H[Human owner and approval] --> C[AGENTS.md task contract]
+    C --> S[agents/skills domain workflows]
+    C --> X[Context7 current vendor documentation]
+    C --> T[Scoped MCP tools]
+    S --> V[Independent verification]
+    X --> V
+    T --> V
+    V --> R[Review and release gate]
+    R --> O[Observe, learn and update]
+    O --> C
