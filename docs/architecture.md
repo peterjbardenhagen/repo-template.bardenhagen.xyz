@@ -19,7 +19,7 @@ flowchart LR
     Feedback --> Context
 ```
 
-## Key components
+## Agentic engineering control plane\n\nThe canonical first-party skill library is in \\`agents/skills/\\`. Context7 supplies current vendor documentation at task time; it is not a second copy of repository policy.\n\n\\`mermaid\\`\n\n## Key components
 
 | Component | Purpose | Source of truth |
 |---|---|---|
