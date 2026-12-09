@@ -1,17 +1,18 @@
 # repo-template.bardenhagen.xyz
 
-Astro + Tailwind CSS v4 frontend for [repo-template.bardenhagen.xyz](https://repo-template.bardenhagen.xyz), designed for static deployment on Vercel.
+Astro + Tailwind CSS v4 frontend, statically deployed on Vercel (pjb-3).
 
-## Quick Start
+The documentation pages are the repository's own `docs/` tree — the
+pre-Astro MkDocs source — rendered by Astro at their original URLs
+(`/agentic/sdlc/`, `/engineering/github-standards/`, …). The homepage
+refreshes the original template introduction; `/docs/` is a searchable
+index of every page. Internal status notes (`docs/status/blockers.md`,
+`docs/status/handoff.md`) stay excluded, as under MkDocs.
+
+## Build & preview
 
 ```bash
 npm install
-npm run dev
-```
-
-## Build & Preview
-
-```bash
 npm run build
 npm run preview
 ```

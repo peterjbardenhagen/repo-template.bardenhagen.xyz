@@ -1,48 +1,13 @@
 ---
-import { getCollection, render } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import CopyAgentButton from '../../components/CopyAgentButton.astro';
-import { FileCode2, ArrowLeft } from 'lucide-astro';
-
+import { getCollection } from 'astro:content';
 export async function getStaticPaths() {
   const docs = await getCollection('docs');
-  return docs.map((entry) => ({
-    params: { slug: entry.id },
-    props: { entry },
+  return docs.filter((d) => d.id !== 'index').map((d) => ({
+    params: { slug: d.id },
+    props: { target: `/${d.id.replace(/\/readme$/i, '')}/` },
   }));
 }
-
-const { entry } = Astro.props;
-const { Content } = await render(entry);
-const githubFileUrl = `https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/src/content/docs/${entry.id}.md`;
+const { target } = Astro.props;
 ---
-
-<BaseLayout title={`${entry.data.title ?? entry.id} — repo-template.bardenhagen.xyz`}>
-  <article class="mx-auto max-w-3xl px-4 pt-10 pb-20 sm:px-6">
-    <!-- Breadcrumb & Actions -->
-    <div class="mb-8 flex flex-col gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-center sm:justify-between">
-      <a href="/docs" class="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-cyan-300">
-        <ArrowLeft class="h-4 w-4" />
-        Back to docs
-      </a>
-
-      <div class="flex flex-wrap items-center gap-3">
-        <CopyAgentButton payload={entry.body ?? ''} label="Copy Doc to Agent" variant="primary" />
-        <a
-          href={githubFileUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs font-medium text-slate-300 hover:border-cyan-400/40 hover:text-white"
-        >
-          <FileCode2 class="h-4 w-4 text-cyan-400" />
-          Edit on GitHub
-        </a>
-      </div>
-    </div>
-
-    <!-- Rendered Markdown Content -->
-    <div class="prose prose-invert prose-cyan max-w-none prose-headings:tracking-tight prose-pre:border prose-pre:border-white/10 prose-pre:bg-obsidian-900">
-      <Content />
-    </div>
-  </article>
-</BaseLayout>
+<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta http-equiv="refresh" content={`0; url=${target}`} /><link rel="canonical" href={target} /><title>Redirecting…</title></head>
+<body><p>This page moved to <a href={target}>{target}</a>.</p></body></html>

@@ -8,8 +8,8 @@ interface Props {
 const { payload, label = 'Copy to Agent', variant = 'primary' } = Astro.props;
 const baseStyles =
   variant === 'primary'
-    ? 'bg-cyan-400 text-slate-950 hover:bg-cyan-300 font-semibold shadow-lg shadow-cyan-500/20'
-    : 'bg-white/5 text-slate-200 hover:bg-white/10 border border-white/10 font-medium';
+    ? 'bg-brand-500 text-white hover:bg-brand-600 font-semibold shadow-sm'
+    : 'bg-white text-ink-700 hover:bg-brand-50 border border-line font-medium';
 ---
 
 <button
@@ -35,10 +35,10 @@ const baseStyles =
       try {
         await navigator.clipboard.writeText(text);
         if (labelEl) labelEl.textContent = 'Copied for Agent ✓';
-        btn.classList.add('ring-2', 'ring-emerald-400');
+        btn.classList.add('ring-2', 'ring-brand-500');
         setTimeout(() => {
           if (labelEl) labelEl.textContent = original;
-          btn.classList.remove('ring-2', 'ring-emerald-400');
+          btn.classList.remove('ring-2', 'ring-brand-500');
         }, 2000);
       } catch {
         if (labelEl) labelEl.textContent = 'Copy failed';

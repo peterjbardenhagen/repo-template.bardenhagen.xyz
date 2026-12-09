@@ -1,0 +1,51 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import CopyAgentButton from '../components/CopyAgentButton.astro';
+import { navSections } from '../data/nav';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('docs');
+  return docs
+    .filter((entry) => entry.id !== 'index')
+    .map((entry) => ({
+      params: { slug: entry.id.replace(/\/readme$/i, '') },
+      props: { entry },
+    }));
+}
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const navTitle = navSections.flatMap((s) => s.items).find((i) => i.path === `${entry.id}.md`)?.title;
+const title = entry.data.title ?? navTitle ?? entry.id;
+const sourcePath = `docs/${entry.id}.md`;
+const githubUrl = `https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/${sourcePath}`;
+const toc = headings.filter((h) => h.depth === 2);
+---
+<BaseLayout title={`${title} — Repo Template`} description={entry.data.description}>
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-8 sm:px-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:py-12">
+    <aside class="hidden lg:block">
+      <div class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pr-2"><Sidebar /></div>
+    </aside>
+    <article class="min-w-0">
+      <details class="mb-6 rounded-xl border border-line bg-cloud-50 p-4 lg:hidden">
+        <summary class="cursor-pointer font-semibold">Documentation menu</summary>
+        <div class="mt-4"><Sidebar /></div>
+      </details>
+      <div class="mb-6 flex flex-wrap items-center gap-3 border-b border-line pb-5">
+        <CopyAgentButton payload={entry.body ?? ''} label="Copy page to agent" />
+        <a href={githubUrl} class="inline-flex items-center rounded-xl border border-line px-4 py-2.5 text-sm font-medium hover:border-brand-500 hover:text-brand-600">Edit on GitHub</a>
+        <a href="/docs/" class="text-sm font-medium text-brand-600 hover:text-brand-700">All docs →</a>
+      </div>
+      {toc.length > 2 && (
+        <nav aria-label="On this page" class="mb-8 rounded-xl border border-line bg-cloud-50 p-4 text-sm">
+          <p class="mb-2 font-bold">On this page</p>
+          <ul class="grid gap-1 sm:grid-cols-2">{toc.map((h) => <li><a class="text-ink-700 hover:text-brand-600" href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+        </nav>
+      )}
+      <div class="prose max-w-none prose-headings:tracking-tight prose-a:text-brand-700 prose-pre:rounded-xl">
+        <Content />
+      </div>
+    </article>
+  </div>
+</BaseLayout>
