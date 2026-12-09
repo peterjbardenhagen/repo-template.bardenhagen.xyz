@@ -38,7 +38,7 @@ function remarkLegacyDocs() {
 }
 
 export default defineConfig({
-  site: 'https://baseline.bardenhagen.xyz',
+  site: 'https://repo-template.bardenhagen.xyz',
   output: 'static',
   compressHTML: true,
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
