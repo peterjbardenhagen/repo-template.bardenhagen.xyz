@@ -1,0 +1,72 @@
+---
+import { FaGithub, FaStar, FaCodeFork, FaEye, FaCircleDot, FaTag, FaCodeBranch, FaScaleBalanced, FaArrowUpRightFromSquare } from 'react-icons/fa6';
+import { SiGithubactions } from 'react-icons/si';
+import { getGitHubData, REPO, REPO_URL } from '../lib/github';
+const { repo, release, commits } = await getGitHubData();
+const stats = [
+  { icon: FaStar, label: 'Stars', value: repo.stars },
+  { icon: FaCodeFork, label: 'Forks', value: repo.forks },
+  { icon: FaEye, label: 'Watchers', value: repo.watchers },
+  { icon: FaCircleDot, label: 'Open issues', value: repo.openIssues },
+];
+const links = [
+  { label: 'Use this template', href: `${REPO_URL}/generate` },
+  { label: 'Issues', href: `${REPO_URL}/issues` },
+  { label: 'Pull requests', href: `${REPO_URL}/pulls` },
+  { label: 'Actions', href: `${REPO_URL}/actions` },
+  { label: 'Releases', href: `${REPO_URL}/releases` },
+  { label: 'Security policy', href: `${REPO_URL}/blob/main/SECURITY.md` },
+];
+---
+<section class="relative isolate overflow-hidden bg-ink-900 text-white">
+  <img src="https://images.unsplash.com/photo-1620121692029-d088224ddc74?auto=format&fit=crop&w=2000&q=80" alt="" loading="lazy"
+       class="absolute inset-0 -z-20 h-full w-full object-cover opacity-50" />
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink-900/95 via-ink-900/80 to-brand-700/40"></div>
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+    <p class="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-brand-100 uppercase"><FaGithub aria-hidden /> Live from GitHub</p>
+    <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
+      <h2 class="max-w-2xl text-3xl font-extrabold tracking-tight text-balance">The template, in the open</h2>
+      <a href={REPO_URL} class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-ink-900 hover:bg-brand-50">
+        <FaGithub aria-hidden /> {REPO} <FaArrowUpRightFromSquare className="text-xs" aria-hidden />
+      </a>
+    </div>
+
+    <dl class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      {stats.map((s) => (
+        <div class="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur">
+          <dt class="flex items-center gap-2 text-sm text-white/75"><s.icon className="text-brand-100" aria-hidden /> {s.label}</dt>
+          <dd class="mt-1 text-3xl font-extrabold tabular-nums">{repo.live ? s.value : '—'}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <div class="mt-6 grid gap-4 lg:grid-cols-2">
+      <div class="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur sm:p-6">
+        <h3 class="flex items-center gap-2 font-bold"><SiGithubactions aria-hidden /> Repository</h3>
+        <ul class="mt-3 space-y-2 text-sm text-white/85">
+          <li class="flex items-center gap-2"><FaCodeBranch aria-hidden /> Default branch <code class="rounded bg-black/30 px-1.5 py-0.5 font-mono text-xs">{repo.defaultBranch}</code> · updated {repo.updated}</li>
+          <li class="flex items-center gap-2"><FaScaleBalanced aria-hidden /> Licence: {repo.license}</li>
+          <li class="flex items-center gap-2"><FaTag aria-hidden /> {release ? <>Latest release <a class="font-semibold text-brand-100 underline underline-offset-2" href={release.url}>{release.tag}</a> · {release.date}</> : 'Releases are published on GitHub as the template evolves.'}</li>
+        </ul>
+        <nav aria-label="GitHub" class="mt-5 flex flex-wrap gap-2">
+          {links.map((l) => <a href={l.href} class="rounded-full border border-white/25 px-3.5 py-1.5 text-sm font-medium hover:border-brand-100 hover:bg-white/10">{l.label}</a>)}
+        </nav>
+      </div>
+      <div class="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur sm:p-6">
+        <h3 class="font-bold">Recent commits</h3>
+        {commits.length ? (
+          <ul class="mt-3 divide-y divide-white/10 text-sm">
+            {commits.map((c) => (
+              <li class="flex items-baseline gap-3 py-2.5">
+                <a href={c.url} class="shrink-0 rounded bg-black/30 px-1.5 py-0.5 font-mono text-xs text-brand-100 hover:bg-black/50">{c.sha}</a>
+                <span class="min-w-0 flex-1 truncate text-white/90">{c.message}</span>
+                <span class="hidden shrink-0 text-xs text-white/60 sm:inline">{c.date}</span>
+              </li>
+            ))}
+          </ul>
+        ) : <p class="mt-3 text-sm text-white/80">Commit history is available on <a class="font-semibold text-brand-100 underline underline-offset-2" href={`${REPO_URL}/commits`}>GitHub</a>.</p>}
+      </div>
+    </div>
+    {!repo.live && <p class="mt-4 text-xs text-white/60">Live counts refresh at build time; GitHub was unreachable for this build, so links are shown without numbers.</p>}
+  </div>
+</section>

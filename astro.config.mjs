@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
+import react from '@astrojs/react';
 
 /** Rewrite MkDocs-era relative .md links to restored directory routes and
  * strip Material icon/attribute syntax so old pages render cleanly in Astro. */
@@ -44,5 +45,6 @@ export default defineConfig({
   trailingSlash: 'always',
   image: { domains: ['images.unsplash.com'] },
   markdown: { remarkPlugins: [remarkLegacyDocs] },
+  integrations: [react()],
   vite: { plugins: [tailwindcss()] },
 });

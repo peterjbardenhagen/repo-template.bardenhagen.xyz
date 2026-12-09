@@ -2,7 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import RepoStatsBadge from '../components/RepoStatsBadge.astro';
 import CopyAgentButton from '../components/CopyAgentButton.astro';
-import { Rocket, GitBranch, Bot, ShieldCheck, Cloud, Database, Github, ClipboardCheck, ArrowRight } from 'lucide-astro';
+import GitHubPanel from '../components/GitHubPanel.astro';
+import { FaRocket, FaCodeBranch, FaRobot, FaShieldHalved, FaCloud, FaDatabase, FaGithub, FaClipboardCheck, FaArrowRight, FaBookOpen, FaWandMagicSparkles, FaDiagramProject } from 'react-icons/fa6';
 
 const bootstrap = `Create a new repository from https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz and tailor it to this project:
 1. Read AGENTS.md and docs/engineering/make-this-your-repo-template.md first.
@@ -11,10 +12,10 @@ const bootstrap = `Create a new repository from https://github.com/peterjbardenh
 4. Record architecture decisions as ADRs and verify with tests, security checks and a reviewable PR.`;
 
 const paths = [
-  { icon: Rocket, title: 'Starting a new project', text: 'Create a GitHub repository from the template, then use the guided setup prompt to tailor its controls, architecture and delivery workflow.', href: '/engineering/make-this-your-repo-template/', cta: 'Create your repository' },
-  { icon: GitBranch, title: 'Improving an existing repo', text: 'Assess what already works, keep project-specific decisions, and adopt the standards that add real value without replacing the codebase.', href: '/engineering/using-the-template/', cta: 'Follow the adoption guide' },
-  { icon: Bot, title: 'Building with AI agents', text: 'Define bounded tasks, scoped tools, budgets, verification evidence and the human approval points that keep autonomy safe.', href: '/agentic/agentic-engineering-practices/', cta: 'Explore agentic practices' },
-  { icon: ShieldCheck, title: 'Strengthening engineering foundations', text: 'Apply practical patterns for identity, security, architecture, CI/CD, data, observability and recoverable production operations.', href: '/engineering/implementation-checklist/', cta: 'Browse the standards' },
+  { icon: FaRocket, title: 'Starting a new project', text: 'Create a GitHub repository from the template, then use the guided setup prompt to tailor its controls, architecture and delivery workflow.', href: '/engineering/make-this-your-repo-template/', cta: 'Create your repository' },
+  { icon: FaCodeBranch, title: 'Improving an existing repo', text: 'Assess what already works, keep project-specific decisions, and adopt the standards that add real value without replacing the codebase.', href: '/engineering/using-the-template/', cta: 'Follow the adoption guide' },
+  { icon: FaRobot, title: 'Building with AI agents', text: 'Define bounded tasks, scoped tools, budgets, verification evidence and the human approval points that keep autonomy safe.', href: '/agentic/agentic-engineering-practices/', cta: 'Explore agentic practices' },
+  { icon: FaShieldHalved, title: 'Strengthening engineering foundations', text: 'Apply practical patterns for identity, security, architecture, CI/CD, data, observability and recoverable production operations.', href: '/engineering/implementation-checklist/', cta: 'Browse the standards' },
 ];
 const steps = [
   ['Discover', 'Understand the problem, users, constraints and risks.'],
@@ -24,15 +25,15 @@ const steps = [
   ['Release', 'Use explicit approval, deployment evidence and monitoring.'],
 ];
 const foundations = [
-  { icon: Cloud, title: 'Cloud and platform architecture', text: 'Azure landing zones, Entra identity, managed identities, Key Vault, private networking, infrastructure as code and Well-Architected operations.', href: '/cloud/azure-engineering-standard/', img: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80' },
-  { icon: Database, title: 'Data engineering', text: 'Azure SQL and Supabase patterns for identity, migrations, data isolation, performance, backup, recovery and deployment.', href: '/data/supabase-engineering-standard/', img: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=900&q=80' },
-  { icon: Github, title: 'GitHub governance', text: 'Personal and enterprise account security, rulesets, pull-request workflows, Actions, runners and software supply-chain controls.', href: '/engineering/github-standards/', img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80' },
-  { icon: ClipboardCheck, title: 'Quality and security', text: 'Risk-based testing, AI agent security, accessibility, privacy, dependency controls and verifiable release evidence.', href: '/security/guide/', img: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80' },
+  { icon: FaCloud, title: 'Cloud and platform architecture', text: 'Azure landing zones, Entra identity, managed identities, Key Vault, private networking, infrastructure as code and Well-Architected operations.', href: '/cloud/azure-engineering-standard/', img: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80' },
+  { icon: FaDatabase, title: 'Data engineering', text: 'Azure SQL and Supabase patterns for identity, migrations, data isolation, performance, backup, recovery and deployment.', href: '/data/supabase-engineering-standard/', img: 'https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?auto=format&fit=crop&w=900&q=80' },
+  { icon: FaGithub, title: 'GitHub governance', text: 'Personal and enterprise account security, rulesets, pull-request workflows, Actions, runners and software supply-chain controls.', href: '/engineering/github-standards/', img: 'https://images.unsplash.com/photo-1557672172-298e090bd0f1?auto=format&fit=crop&w=900&q=80' },
+  { icon: FaClipboardCheck, title: 'Quality and security', text: 'Risk-based testing, AI agent security, accessibility, privacy, dependency controls and verifiable release evidence.', href: '/security/guide/', img: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=900&q=80' },
 ];
 ---
 <BaseLayout>
   <section class="relative isolate overflow-hidden bg-ink-900 text-white">
-    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2000&q=80" alt="" fetchpriority="high"
+    <img src="https://images.unsplash.com/photo-1614850715649-1d0106293bd1?auto=format&fit=crop&w=2000&q=80" alt="" fetchpriority="high"
          class="absolute inset-0 -z-20 h-full w-full object-cover" />
     <div class="hero-wash absolute inset-0 -z-10"></div>
     <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
@@ -44,7 +45,7 @@ const foundations = [
         It brings the engineering contract, architecture, delivery workflow, security controls and human approval points together in one place.
       </p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        <a href="/engineering/make-this-your-repo-template/" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 font-semibold text-white shadow-lg hover:bg-brand-600">Use this template <ArrowRight class="h-4 w-4" /></a>
+        <a href="/engineering/make-this-your-repo-template/" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 font-semibold text-white shadow-lg hover:bg-brand-600">Use this template <FaArrowRight aria-hidden /></a>
         <a href="/agentic/sdlc/" class="inline-flex items-center justify-center rounded-xl border border-white/40 bg-white/10 px-5 py-3 font-semibold backdrop-blur hover:bg-white/20">Explore the Agentic SDLC</a>
         <CopyAgentButton payload={bootstrap} label="Copy bootstrap prompt to agent" variant="subtle" />
       </div>
@@ -57,12 +58,13 @@ const foundations = [
   </section>
 
   <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
-    <h2 class="text-3xl font-extrabold tracking-tight">Start with the path that fits</h2>
+    <p class="eyebrow">Choose your starting point</p>
+    <h2 class="mt-2 text-3xl font-extrabold tracking-tight">Start with the path that fits</h2>
     <p class="mt-3 max-w-3xl text-ink-700">Use the template to start cleanly, or bring its practices into an existing repository in controlled, reviewable steps. It is a foundation — not a mandate to install every tool.</p>
     <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {paths.map((p) => (
         <a href={p.href} class="card-lift rounded-2xl border border-line bg-white p-6">
-          <p.icon class="h-8 w-8 text-brand-500" />
+          <span class="icon-chip"><p.icon aria-hidden /></span>
           <h3 class="mt-4 font-bold">{p.title}</h3>
           <p class="mt-2 text-sm leading-relaxed text-ink-500">{p.text}</p>
           <span class="mt-4 inline-block text-sm font-semibold text-brand-600">{p.cta} →</span>
@@ -71,9 +73,11 @@ const foundations = [
     </div>
   </section>
 
-  <section class="border-y border-line bg-cloud-50">
+  <section class="relative isolate overflow-hidden border-y border-line bg-cloud-50">
+    <img src="https://images.unsplash.com/photo-1550859492-d5da9d8e45f3?auto=format&fit=crop&w=2000&q=80" alt="" loading="lazy" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-[0.14]" />
     <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
-      <h2 class="text-3xl font-extrabold tracking-tight">A lifecycle with clear accountability</h2>
+      <p class="eyebrow">Agentic SDLC</p>
+      <h2 class="mt-2 text-3xl font-extrabold tracking-tight">A lifecycle with clear accountability</h2>
       <p class="mt-3 max-w-3xl text-ink-700">The same delivery discipline applies whether work is performed by a developer, a coding agent or a coordinated team of agents.</p>
       <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {steps.map(([name, text], i) => (
@@ -89,13 +93,14 @@ const foundations = [
   </section>
 
   <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
-    <h2 class="text-3xl font-extrabold tracking-tight">Reusable engineering foundations</h2>
+    <p class="eyebrow">Standards library</p>
+    <h2 class="mt-2 text-3xl font-extrabold tracking-tight">Reusable engineering foundations</h2>
     <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {foundations.map((f) => (
         <a href={f.href} class="card-lift overflow-hidden rounded-2xl border border-line bg-white">
           <img src={f.img} alt="" loading="lazy" class="h-36 w-full object-cover" />
           <div class="p-6">
-            <f.icon class="h-7 w-7 text-brand-500" />
+            <span class="icon-chip"><f.icon aria-hidden /></span>
             <h3 class="mt-3 font-bold">{f.title}</h3>
             <p class="mt-2 text-sm leading-relaxed text-ink-500">{f.text}</p>
           </div>
@@ -103,9 +108,9 @@ const foundations = [
       ))}
     </div>
     <div class="mt-12 grid gap-5 md:grid-cols-3">
-      <div class="rounded-2xl bg-brand-50 p-6"><h3 class="font-bold">Canonical skills</h3><p class="mt-2 text-sm text-ink-700">One maintained library for Azure architecture, .NET, Python, coding, testing, GitHub, diagramming and UI/UX.</p><a class="mt-3 inline-block text-sm font-semibold text-brand-600" href="/agentic/skills-catalogue/">Browse the skill catalogue →</a></div>
-      <div class="rounded-2xl bg-brand-50 p-6"><h3 class="font-bold">Current technical documentation</h3><p class="mt-2 text-sm text-ink-700">Resolve and query version-matched Context7 documentation before implementation; keep repository policy in the canonical skills.</p><a class="mt-3 inline-block text-sm font-semibold text-brand-600" href="/agentic/context7/">Context7 engineering guide →</a></div>
-      <div class="rounded-2xl bg-brand-50 p-6"><h3 class="font-bold">Architecture and diagrams</h3><p class="mt-2 text-sm text-ink-700">Use Mermaid for rendered, version-controlled engineering flows; Excalidraw for editable conceptual diagrams; Figma for polished design-system work.</p><a class="mt-3 inline-block text-sm font-semibold text-brand-600" href="/agentic/diagramming-standard/">Diagramming standard →</a></div>
+      <div class="card-lift rounded-2xl border border-brand-100 bg-brand-50 p-6"><span class="icon-chip"><FaBookOpen aria-hidden /></span><h3 class="mt-3 font-bold">Canonical skills</h3><p class="mt-2 text-sm text-ink-700">One maintained library for Azure architecture, .NET, Python, coding, testing, GitHub, diagramming and UI/UX.</p><a class="mt-3 inline-block text-sm font-semibold text-brand-600" href="/agentic/skills-catalogue/">Browse the skill catalogue →</a></div>
+      <div class="card-lift rounded-2xl border border-brand-100 bg-brand-50 p-6"><span class="icon-chip"><FaWandMagicSparkles aria-hidden /></span><h3 class="mt-3 font-bold">Current technical documentation</h3><p class="mt-2 text-sm text-ink-700">Resolve and query version-matched Context7 documentation before implementation; keep repository policy in the canonical skills.</p><a class="mt-3 inline-block text-sm font-semibold text-brand-600" href="/agentic/context7/">Context7 engineering guide →</a></div>
+      <div class="card-lift rounded-2xl border border-brand-100 bg-brand-50 p-6"><span class="icon-chip"><FaDiagramProject aria-hidden /></span><h3 class="mt-3 font-bold">Architecture and diagrams</h3><p class="mt-2 text-sm text-ink-700">Use Mermaid for rendered, version-controlled engineering flows; Excalidraw for editable conceptual diagrams; Figma for polished design-system work.</p><a class="mt-3 inline-block text-sm font-semibold text-brand-600" href="/agentic/diagramming-standard/">Diagramming standard →</a></div>
     </div>
     <div class="mt-12 rounded-2xl border border-line p-6 sm:p-8">
       <h2 class="text-xl font-bold">Maintainer and contact</h2>
@@ -114,4 +119,5 @@ const foundations = [
       <p class="mt-3 text-sm text-ink-500">Report security issues privately — do not disclose vulnerabilities in a public issue. <a class="font-semibold text-brand-600" href="https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/SECURITY.md">Read the security policy</a>.</p>
     </div>
   </section>
+  <GitHubPanel />
 </BaseLayout>

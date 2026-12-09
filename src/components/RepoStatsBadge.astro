@@ -1,43 +1,18 @@
 ---
-const REPO = 'peterjbardenhagen/repo-template.bardenhagen.xyz';
-let stars = 0;
-let updated = 'Active';
-
-try {
-  const res = await fetch(`https://api.github.com/repos/${REPO}`, {
-    headers: { Accept: 'application/vnd.github+json' },
-  });
-  if (res.ok) {
-    const data = await res.json();
-    stars = data.stargazers_count ?? 0;
-    if (data.pushed_at) {
-      updated = new Date(data.pushed_at).toLocaleDateString('en-AU', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-      });
-    }
-  }
-} catch {
-  // Fallback quietly if offline during build
-}
+import { FaGithub, FaStar, FaCodeFork } from 'react-icons/fa6';
+import { getGitHubData, REPO, REPO_URL } from '../lib/github';
+const { repo, release } = await getGitHubData();
 ---
-
-<a
-  href={`https://github.com/${REPO}`}
-  target="_blank"
-  rel="noopener noreferrer"
-  class="group inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/30 bg-white/10 px-3.5 py-1.5 text-xs text-white backdrop-blur-md transition hover:bg-white/20"
->
-  <span class="relative flex h-2 w-2">
+<a href={REPO_URL} target="_blank" rel="noopener noreferrer"
+   class="group inline-flex max-w-full flex-wrap items-center gap-x-2.5 gap-y-1 rounded-full border border-white/30 bg-white/10 px-3.5 py-1.5 text-xs text-white backdrop-blur-md transition hover:bg-white/20">
+  <span class="relative flex h-2 w-2 shrink-0">
     <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75"></span>
     <span class="relative inline-flex h-2 w-2 rounded-full bg-green-400"></span>
   </span>
-  <span class="font-mono text-white">
-    {REPO}
-  </span>
-  <span class="text-white/50">•</span>
-  <span class="text-white/80">★ {stars}</span>
-  <span class="hidden text-white/50 sm:inline">•</span>
-  <span class="hidden text-white/80 sm:inline">Updated {updated}</span>
+  <FaGithub aria-hidden />
+  <span class="font-mono break-all">{REPO}</span>
+  {repo.live && <span class="inline-flex items-center gap-1 text-white/85"><FaStar aria-hidden /> {repo.stars}</span>}
+  {repo.live && <span class="hidden items-center gap-1 text-white/85 sm:inline-flex"><FaCodeFork aria-hidden /> {repo.forks}</span>}
+  {release && <span class="hidden text-white/85 md:inline">{release.tag}</span>}
+  <span class="hidden text-white/85 lg:inline">Updated {repo.updated}</span>
 </a>
