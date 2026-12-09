@@ -1,7 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import DocHero from '../../components/DocHero.astro';
 import { navSections } from '../../data/nav';
+import { heroImageForSlug } from '../../lib/doc-hero';
 const docs = await getCollection('docs');
 const byPath = new Map(docs.map((d) => [`${d.id}.md`, d]));
 const sections = navSections.map((s) => ({
@@ -10,12 +12,16 @@ const sections = navSections.map((s) => ({
 }));
 ---
 <BaseLayout title="Documentation — Agentic Baseline" description="Every restored template guide, standard and decision record, searchable.">
+  <DocHero
+    title="Documentation"
+    description={`All ${docs.length} pages from the template documentation, restored at their original URLs. Search by title or topic.`}
+    image={heroImageForSlug('docs')}
+    eyebrow="Knowledge base"
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Documentation' }]}
+  />
   <section class="border-b border-line bg-cloud-50">
-    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-      <p class="text-xs font-bold tracking-widest text-brand-600 uppercase">Knowledge base</p>
-      <h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Documentation</h1>
-      <p class="mt-3 max-w-2xl text-ink-700">All {docs.length} pages from the template documentation, restored at their original URLs. Search by title or topic.</p>
-      <label class="mt-6 block max-w-xl">
+    <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      <label class="block max-w-xl">
         <span class="sr-only">Search docs</span>
         <input id="doc-search" type="search" placeholder="Search guides, standards, decisions…" class="w-full rounded-xl border border-line bg-white px-4 py-3 shadow-sm focus:border-brand-500 focus:outline-none" />
       </label>

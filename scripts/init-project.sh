@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================================
-# init-project.sh — Initialise a new project from Repo Template
+# init-project.sh — Initialise a new project from Agentic Baseline
 # ============================================================================
 # Usage: ./scripts/init-project.sh <project-name> [project-directory]
 #

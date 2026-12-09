@@ -1,4 +1,4 @@
-# Using Repo Template for a New or Existing Repository
+# Using Agentic Baseline for a New or Existing Repository
 
 This guide explains how to adopt [repo-template.bardenhagen.xyz](https://repo-template.bardenhagen.xyz) as the starting point for a GitHub repository.
 

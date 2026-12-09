@@ -4,7 +4,7 @@ This file provides context and instructions for AI coding agents working in this
 
 ## Project Orientation
 
-This project is the **Agentic Baseline** (`baseline.bardenhagen.xyz`) — a comprehensive starter template for agentic AI SDLC covering naming conventions, git workflows, and autonomous development lifecycle protocols. Every project generated from this template inherits:
+This project is the **Agentic Baseline - GitHub Repo Starter** (`repo-template.bardenhagen.xyz`) — a comprehensive starter template for agentic AI SDLC covering naming conventions, git workflows, and autonomous development lifecycle protocols. Every project generated from this template inherits:
 
 - **Agent instructions** — AI tools know how to operate (AGENTS.md, CLAUDE.md, etc.)
 - **Role-based rules** — specialised instructions per agent role (`rules/`)
