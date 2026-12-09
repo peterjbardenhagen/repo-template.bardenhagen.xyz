@@ -1,0 +1,7 @@
+/* TEAM */
+Maintainer: Peter Bardenhagen
+Site: https://peter.bardenhagen.xyz/
+
+/* SITE */
+Standards: HTML, CSS, Astro, Tailwind CSS
+Language: English (Australia)

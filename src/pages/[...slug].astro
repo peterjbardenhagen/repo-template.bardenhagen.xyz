@@ -22,7 +22,7 @@ const sourcePath = `docs/${entry.id}.md`;
 const githubUrl = `https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/${sourcePath}`;
 const toc = headings.filter((h) => h.depth === 2);
 ---
-<BaseLayout title={`${title} — Repo Template`} description={entry.data.description}>
+<BaseLayout title={`${title} — Repo Template`} description={entry.data.description ?? `${title} — guidance from the Repo Template engineering documentation.`} type="article">
   <div class="mx-auto grid max-w-7xl gap-10 px-4 py-8 sm:px-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:py-12">
     <aside class="hidden lg:block">
       <div class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pr-2"><Sidebar /></div>

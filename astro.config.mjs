@@ -39,6 +39,9 @@ function remarkLegacyDocs() {
 export default defineConfig({
   site: 'https://repo-template.bardenhagen.xyz',
   output: 'static',
+  compressHTML: true,
+  prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
+  trailingSlash: 'always',
   image: { domains: ['images.unsplash.com'] },
   markdown: { remarkPlugins: [remarkLegacyDocs] },
   vite: { plugins: [tailwindcss()] },
