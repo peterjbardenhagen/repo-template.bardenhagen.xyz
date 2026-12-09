@@ -34,3 +34,17 @@
   .card-lift { transition: none; }
   .card-lift:hover { transform: none; }
 }
+
+.eyebrow { @apply text-xs font-bold tracking-[0.18em] text-brand-600 uppercase; }
+.icon-chip { @apply inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-lg text-brand-600 ring-1 ring-brand-100; }
+a { text-underline-offset: 3px; }
+.prose :where(h2) { @apply mt-10 border-b border-line pb-2; }
+.prose :where(h3) { @apply mt-8; }
+.prose :where(a) { @apply font-medium decoration-brand-100 decoration-2 hover:decoration-brand-500; }
+.prose :where(blockquote) { @apply rounded-r-xl border-l-4 border-brand-500 bg-brand-50 px-4 py-1 not-italic; }
+.prose :where(code):not(pre code) { @apply rounded bg-cloud-50 px-1.5 py-0.5 text-[0.85em] ring-1 ring-line; }
+.prose :where(pre) { @apply shadow-sm ring-1 ring-ink-900/10; }
+.prose :where(table) { @apply text-sm; }
+.prose :where(th) { @apply bg-cloud-50; }
+.prose :where(img) { @apply rounded-2xl ring-1 ring-line; }
+::selection { background: var(--color-brand-100); }
