@@ -52,7 +52,7 @@ Pin a welcome announcement linking to the README, contribution guide, security p
 
 ### Welcome post starter
 
-> Welcome to the Repo Template community. Use Discussions for questions, ideas, implementation experiences, and general conversation about agentic software delivery. Use Issues for actionable work and Pull Requests for proposed changes. Please do not post secrets, credentials, personal information, or details of an unpatched vulnerability. Start with the README and the documentation index, and follow the Code of Conduct.
+> Welcome to the Agentic Baseline community. Use Discussions for questions, ideas, implementation experiences, and general conversation about agentic software delivery. Use Issues for actionable work and Pull Requests for proposed changes. Please do not post secrets, credentials, personal information, or details of an unpatched vulnerability. Start with the README and the documentation index, and follow the Code of Conduct.
 
 ## 3. Recommended repository settings
 

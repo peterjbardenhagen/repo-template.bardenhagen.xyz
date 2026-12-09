@@ -1,10 +1,10 @@
-# Agentic Baseline — AI Agentic SDLC
+# Agentic Baseline - GitHub Repo Starter — AI Agentic SDLC
 
-**Version:** 3.1.0 · **Last updated:** 8 December 2026 · [Changelog](CHANGELOG.md)
+**Version:** 3.1.0 · **Last updated:** 10 December 2026 · [Changelog](CHANGELOG.md)
 
 **Maintainer:** [Peter Bardenhagen — profile](https://peter.bardenhagen.xyz/) · [LinkedIn](https://au.linkedin.com/in/peterbardenhagen)
 
-**Documentation:** [Open the rendered documentation site](https://baseline.bardenhagen.xyz/) · **Use this template:** [Create a repository and copy the agent prompt](https://baseline.bardenhagen.xyz/engineering/make-this-your-repo-template/)
+**Documentation:** [Open the rendered documentation site](https://repo-template.bardenhagen.xyz/) · **Use this template:** [Create a repository and copy the agent prompt](https://repo-template.bardenhagen.xyz/engineering/make-this-your-repo-template/)
 
 ## Start here
 

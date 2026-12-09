@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://baseline.bardenhagen.xyz/sitemap.xml
+Sitemap: https://repo-template.bardenhagen.xyz/sitemap.xml

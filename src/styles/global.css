@@ -39,6 +39,11 @@
 .icon-chip { @apply inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-lg text-brand-600 ring-1 ring-brand-100; }
 a { text-underline-offset: 3px; }
 .prose :where(h2) { @apply mt-10 border-b border-line pb-2; }
+/* Doc pages render their title in the DocHero H1 above; hide the duplicate
+ * H1 the markdown body renders (63 of 64 doc pages start with one).
+ * The one page without an H1 (security/compliance) is unaffected — the hero
+ * is its only H1. */
+.doc-content > h1:first-of-type { display: none; }
 .prose :where(h3) { @apply mt-8; }
 .prose :where(a) { @apply font-medium decoration-brand-100 decoration-2 hover:decoration-brand-500; }
 .prose :where(blockquote) { @apply rounded-r-xl border-l-4 border-brand-500 bg-brand-50 px-4 py-1 not-italic; }

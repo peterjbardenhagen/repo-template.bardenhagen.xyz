@@ -1,4 +1,4 @@
-# baseline.bardenhagen.xyz (Agentic Baseline)
+# repo-template.bardenhagen.xyz (Agentic Baseline - GitHub Repo Starter)
 
 Astro + Tailwind CSS v4 frontend, statically deployed on Vercel (pjb-3).
 

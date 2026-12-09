@@ -327,7 +327,7 @@ else
 fi
 
 echo "========================================================"
-echo "  Repo Template Propagation v${TEMPLATE_VERSION}"
+echo "  Agentic Baseline Propagation v${TEMPLATE_VERSION}"
 echo "  Dry run: ${DRY_RUN}"
 echo "  Date:    $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
 echo "  Repos:   ${#REPOS_TO_PROCESS[@]}"

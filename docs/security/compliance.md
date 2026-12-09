@@ -118,4 +118,4 @@
 ---
 
 *Last updated: 2026-08-13*
-*Compliance Officer: Repo Template Team*
+*Compliance Officer: Agentic Baseline Team*
