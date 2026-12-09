@@ -4,7 +4,7 @@
 
 ## What This Project Is
 
-This is the **Repo Template** (`repo-template.bardenhagen.xyz`) — a comprehensive starter template for AI-powered software development. It codifies naming conventions, git workflows, and the full Agentic AI SDLC lifecycle.
+This is the **Agentic Baseline** (`baseline.bardenhagen.xyz`) — a comprehensive starter template for AI-powered software development. It codifies naming conventions, git workflows, and the full Agentic AI SDLC lifecycle.
 
 ## Key Facts
 

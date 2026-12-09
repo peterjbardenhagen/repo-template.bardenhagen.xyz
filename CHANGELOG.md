@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- Rename the site to **Agentic Baseline** at `baseline.bardenhagen.xyz` (title, metadata, OG/JSON-LD, navigation, footer, sitemap, robots, manifest and OG image). The GitHub repository name is unchanged, so the `gh repo create --template` quickstart still works.
+
 ### Fixed
 - Fix homepage Markdown inside HTML card containers by enabling the md_in_html extension.
 - Enable Material icon shortcodes used in documentation cards.
