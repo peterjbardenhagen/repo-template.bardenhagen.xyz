@@ -1,27 +1,63 @@
 ---
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
-interface Props { title?: string; description?: string; }
+interface Props { title?: string; description?: string; type?: 'website'|'article'; noindex?: boolean; }
 const {
   title = 'Repo Template — Ship with agents. Govern with confidence.',
   description = 'An agent-neutral GitHub starter for secure, human-governed Agentic SDLC delivery — architecture, engineering standards, automation and operations.',
+  type = 'website',
+  noindex = false,
 } = Astro.props;
+const site = 'https://repo-template.bardenhagen.xyz';
+const canonical = new URL(Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`, site).href;
+const ogImage = `${site}/og-image.svg`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: 'Repo Template', description: 'An agent-neutral GitHub starter for secure, human-governed Agentic SDLC delivery.', inLanguage: 'en-AU', publisher: { '@id': `${site}/#person` } },
+    { '@type': 'Person', '@id': `${site}/#person`, name: 'Peter Bardenhagen', url: 'https://peter.bardenhagen.xyz/', sameAs: ['https://github.com/peterjbardenhagen', 'https://au.linkedin.com/in/peterbardenhagen'] },
+    { '@type': type === 'article' ? 'TechArticle' : 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: title, description, isPartOf: { '@id': `${site}/#website` }, author: { '@id': `${site}/#person` }, inLanguage: 'en-AU' },
+  ],
+};
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content="Peter Bardenhagen" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <meta name="theme-color" content="#f6821f" />
+    <meta name="color-scheme" content="light" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="Repo Template" />
+    <meta property="og:locale" content="en_AU" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content="Repo Template — Ship with agents. Govern with confidence." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="Repo Template — Ship with agents. Govern with confidence." />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://images.unsplash.com" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   </head>
   <body class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:font-semibold">Skip to content</a>
     <Navbar />
-    <main class="flex-1"><slot /></main>
+    <main id="main" class="flex-1"><slot /></main>
     <footer class="border-t border-line bg-cloud-50">
       <div class="mx-auto grid max-w-7xl gap-8 px-4 py-10 text-sm text-ink-500 sm:px-6 md:grid-cols-3">
         <div>

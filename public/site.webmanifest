@@ -1,0 +1,19 @@
+{
+  "name": "Repo Template",
+  "short_name": "Repo Template",
+  "description": "Agent-neutral GitHub starter for secure, human-governed Agentic SDLC delivery.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#f6821f",
+  "lang": "en-AU",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
