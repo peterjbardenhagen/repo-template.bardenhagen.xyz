@@ -1,20 +1,14 @@
 ---
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
-
-interface Props {
-  title?: string;
-  description?: string;
-}
-
+interface Props { title?: string; description?: string; }
 const {
-  title = 'repo-template.bardenhagen.xyz — Production Engineering Blueprints',
-  description = 'Opinionated repository templates, Vercel AI Gateway standards, and agent-ready architectural playbooks by Peter Bardenhagen.',
+  title = 'Repo Template — Ship with agents. Govern with confidence.',
+  description = 'An agent-neutral GitHub starter for secure, human-governed Agentic SDLC delivery — architecture, engineering standards, automation and operations.',
 } = Astro.props;
 ---
-
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -22,43 +16,28 @@ const {
     <meta name="description" content={description} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   </head>
-  <body class="min-h-screen bg-obsidian-950 bg-engineering-grid text-slate-100 flex flex-col">
+  <body class="flex min-h-screen flex-col">
     <Navbar />
-    <main class="flex-1">
-      <slot />
-    </main>
-
-    <footer class="mt-24 border-t border-white/10 bg-obsidian-900/60">
-      <div class="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <main class="flex-1"><slot /></main>
+    <footer class="border-t border-line bg-cloud-50">
+      <div class="mx-auto grid max-w-7xl gap-8 px-4 py-10 text-sm text-ink-500 sm:px-6 md:grid-cols-3">
         <div>
-          <p class="font-mono text-slate-200">repo-template.bardenhagen.xyz</p>
-          <p class="mt-1 text-xs text-slate-500">
-            Built with Astro &amp; Tailwind CSS v4 • Hosted on Vercel
-          </p>
+          <p class="font-semibold text-ink-900">repo-template.bardenhagen.xyz</p>
+          <p class="mt-1">An agent-neutral GitHub starter for secure, human-governed Agentic SDLC delivery.</p>
         </div>
-
-        <div class="flex flex-wrap items-center gap-6">
-          <a
-            href="https://peter.bardenhagen.xyz"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-medium text-cyan-400 transition hover:text-cyan-300"
-          >
-            peter.bardenhagen.xyz →
-          </a>
-          <a
-            href="https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="transition hover:text-white"
-          >
-            GitHub Source
-          </a>
+        <nav class="flex flex-col gap-2" aria-label="Footer">
+          <a class="hover:text-brand-600" href="/engineering/make-this-your-repo-template/">Create a repository</a>
+          <a class="hover:text-brand-600" href="/agentic/sdlc/">Agentic SDLC</a>
+          <a class="hover:text-brand-600" href="/docs/">All documentation</a>
+          <a class="hover:text-brand-600" href="/release-notes/">Release notes</a>
+        </nav>
+        <div class="flex flex-col gap-2">
+          <a class="font-medium text-brand-600" href="https://peter.bardenhagen.xyz">peter.bardenhagen.xyz →</a>
+          <a class="hover:text-brand-600" href="https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz">Source on GitHub</a>
+          <a class="hover:text-brand-600" href="https://au.linkedin.com/in/peterbardenhagen">Peter Bardenhagen on LinkedIn</a>
         </div>
       </div>
     </footer>

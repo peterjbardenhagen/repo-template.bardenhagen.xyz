@@ -2,206 +2,116 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import RepoStatsBadge from '../components/RepoStatsBadge.astro';
 import CopyAgentButton from '../components/CopyAgentButton.astro';
-import { GitBranch, ShieldCheck, Cpu, Sparkles, ArrowRight, BookOpen } from 'lucide-astro';
+import { Rocket, GitBranch, Bot, ShieldCheck, Cloud, Database, Github, ClipboardCheck, ArrowRight } from 'lucide-astro';
 
-const agentBootstrapPrompt = `Bootstrap a new repository using the engineering standards from https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz:
-1. Enforce TypeScript strict mode, pinned lockfile, and secret scanning.
-2. Isolate cloud-specific deployment and auth adapters behind clean interfaces.
-3. Configure Vercel AI SDK + Vercel AI Gateway for model-agnostic routing with spending and rate limits.
-4. Include a pre-production checklist covering prompt redaction, non-prod preview credentials, and rollback steps.`;
+const bootstrap = `Create a new repository from https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz and tailor it to this project:
+1. Read AGENTS.md and docs/engineering/make-this-your-repo-template.md first.
+2. Keep the agent-neutral engineering contract; remove only what the project does not need.
+3. Configure branch protection, secret scanning, CI and human approval points before the first feature.
+4. Record architecture decisions as ADRs and verify with tests, security checks and a reviewable PR.`;
 
-const blueprints = [
-  {
-    title: 'Vercel, Node.js & AI Gateway',
-    tag: 'Cloud & AI',
-    href: '/docs/cloud/vercel-nodejs-ai-gateway',
-    summary: 'Portable Node.js architecture, Vercel AI SDK patterns, Key Vault rotation rules, and production checklists.',
-    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80',
-  },
-  {
-    title: 'Zero-Trust Secret Hygiene',
-    tag: 'Security',
-    href: 'https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/tree/main/docs',
-    summary: 'Credential lifecycle policies, automated secret scanning, and isolated preview environment boundaries.',
-    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=900&q=80',
-  },
-  {
-    title: 'Agent-Ready Documentation',
-    tag: 'AI Workflows',
-    href: 'https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz',
-    summary: 'Structured Markdown playbooks designed for direct ingestion by coding agents and MCP pipelines.',
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
-  },
+const paths = [
+  { icon: Rocket, title: 'Starting a new project', text: 'Create a GitHub repository from the template, then use the guided setup prompt to tailor its controls, architecture and delivery workflow.', href: '/engineering/make-this-your-repo-template/', cta: 'Create your repository' },
+  { icon: GitBranch, title: 'Improving an existing repo', text: 'Assess what already works, keep project-specific decisions, and adopt the standards that add real value without replacing the codebase.', href: '/engineering/using-the-template/', cta: 'Follow the adoption guide' },
+  { icon: Bot, title: 'Building with AI agents', text: 'Define bounded tasks, scoped tools, budgets, verification evidence and the human approval points that keep autonomy safe.', href: '/agentic/agentic-engineering-practices/', cta: 'Explore agentic practices' },
+  { icon: ShieldCheck, title: 'Strengthening engineering foundations', text: 'Apply practical patterns for identity, security, architecture, CI/CD, data, observability and recoverable production operations.', href: '/engineering/implementation-checklist/', cta: 'Browse the standards' },
+];
+const steps = [
+  ['Discover', 'Understand the problem, users, constraints and risks.'],
+  ['Plan', 'Agree scope, acceptance criteria and architecture.'],
+  ['Build', 'Work in bounded tasks on an isolated branch.'],
+  ['Verify', 'Run independent tests, security checks and review.'],
+  ['Release', 'Use explicit approval, deployment evidence and monitoring.'],
+];
+const foundations = [
+  { icon: Cloud, title: 'Cloud and platform architecture', text: 'Azure landing zones, Entra identity, managed identities, Key Vault, private networking, infrastructure as code and Well-Architected operations.', href: '/cloud/azure-engineering-standard/', img: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80' },
+  { icon: Database, title: 'Data engineering', text: 'Azure SQL and Supabase patterns for identity, migrations, data isolation, performance, backup, recovery and deployment.', href: '/data/supabase-engineering-standard/', img: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=900&q=80' },
+  { icon: Github, title: 'GitHub governance', text: 'Personal and enterprise account security, rulesets, pull-request workflows, Actions, runners and software supply-chain controls.', href: '/engineering/github-standards/', img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80' },
+  { icon: ClipboardCheck, title: 'Quality and security', text: 'Risk-based testing, AI agent security, accessibility, privacy, dependency controls and verifiable release evidence.', href: '/security/guide/', img: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80' },
 ];
 ---
-
 <BaseLayout>
-  <!-- Hero Section -->
-  <section class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24">
-    <div class="pointer-events-none absolute -top-32 left-1/2 h-96 w-[42rem] -translate-x-1/2 rounded-full bg-cyan-500/15 blur-3xl"></div>
-
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="grid items-center gap-12 lg:grid-cols-12">
-        <!-- Left Copy -->
-        <div class="lg:col-span-7">
-          <RepoStatsBadge />
-
-          <h1 class="mt-6 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Production-grade repos,
-            <span class="bg-gradient-to-r from-cyan-300 via-emerald-300 to-cyan-400 bg-clip-text text-transparent">
-              built for humans &amp; agents.
-            </span>
-          </h1>
-
-          <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            An opinionated engineering baseline and cloud architecture playbook maintained by{' '}
-            <a
-              href="https://peter.bardenhagen.xyz"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="font-medium text-cyan-300 underline decoration-cyan-400/40 underline-offset-4 hover:text-cyan-200"
-            >
-              Peter Bardenhagen
-            </a>
-            . Clone the scaffold, copy standards straight into your AI coding agent, and ship with confidence.
-          </p>
-
-          <!-- Primary Actions -->
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <CopyAgentButton payload={agentBootstrapPrompt} label="Copy Bootstrap Prompt to Agent" />
-
-            <a
-              href="https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/generate"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-white transition hover:border-cyan-400/40 hover:bg-white/10"
-            >
-              <GitBranch class="h-4 w-4 text-cyan-400" />
-              Use GitHub Template
-            </a>
-          </div>
-
-          <!-- CLI Quickstart -->
-          <div class="mt-8 rounded-2xl border border-white/10 bg-obsidian-900/90 p-4 font-mono text-xs text-slate-300 shadow-inner sm:text-sm">
-            <div class="flex items-center justify-between text-slate-500">
-              <span>Quickstart via GitHub CLI</span>
-              <span class="text-emerald-400">bash</span>
-            </div>
-            <pre class="mt-2 overflow-x-auto text-cyan-200"><code>gh repo create my-service --template peterjbardenhagen/repo-template.bardenhagen.xyz --private --clone</code></pre>
-          </div>
-        </div>
-
-        <!-- Right Unsplash Visual Card -->
-        <div class="lg:col-span-5">
-          <div class="relative overflow-hidden rounded-3xl border border-white/15 bg-obsidian-900 shadow-2xl">
-            <img
-              src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80"
-              alt="Global cloud infrastructure network"
-              class="h-72 w-full object-cover opacity-85 sm:h-96"
-              loading="eager"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/40 to-transparent"></div>
-
-            <div class="absolute bottom-0 left-0 right-0 p-6">
-              <div class="flex items-center gap-2 text-xs font-mono text-cyan-300">
-                <Sparkles class="h-4 w-4" />
-                <span>PORTABLE BY DESIGN</span>
-              </div>
-              <p class="mt-2 text-sm font-medium text-white">
-                Decouple cloud adapters, lock dependencies, and enforce AI Gateway guardrails from commit one.
-              </p>
-              <a
-                href="https://peter.bardenhagen.xyz"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-300 hover:text-emerald-200"
-              >
-                Explore more work at peter.bardenhagen.xyz
-                <ArrowRight class="h-3.5 w-3.5" />
-              </a>
-            </div>
-          </div>
-        </div>
+  <section class="relative isolate overflow-hidden bg-ink-900 text-white">
+    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2000&q=80" alt="" fetchpriority="high"
+         class="absolute inset-0 -z-20 h-full w-full object-cover" />
+    <div class="hero-wash absolute inset-0 -z-10"></div>
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
+      <RepoStatsBadge />
+      <p class="mt-8 text-xs font-bold tracking-[0.2em] text-brand-100 uppercase">The engineering baseline for agentic software delivery</p>
+      <h1 class="mt-4 max-w-3xl text-4xl font-extrabold tracking-tight text-balance sm:text-6xl">Ship with agents. Govern with confidence.</h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
+        A clean, adaptable GitHub starter for teams building secure, enterprise-grade software with AI agents in the loop.
+        It brings the engineering contract, architecture, delivery workflow, security controls and human approval points together in one place.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a href="/engineering/make-this-your-repo-template/" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 font-semibold text-white shadow-lg hover:bg-brand-600">Use this template <ArrowRight class="h-4 w-4" /></a>
+        <a href="/agentic/sdlc/" class="inline-flex items-center justify-center rounded-xl border border-white/40 bg-white/10 px-5 py-3 font-semibold backdrop-blur hover:bg-white/20">Explore the Agentic SDLC</a>
+        <CopyAgentButton payload={bootstrap} label="Copy bootstrap prompt to agent" variant="subtle" />
+      </div>
+      <p class="mt-6 text-sm text-white/70">Agent-neutral by design · Human-governed delivery · Adopt only what your project needs</p>
+      <div class="mt-10 max-w-2xl rounded-2xl border border-white/20 bg-black/40 p-4 font-mono text-xs backdrop-blur sm:text-sm">
+        <p class="text-white/60">Quickstart via GitHub CLI</p>
+        <pre class="mt-2 overflow-x-auto text-brand-100"><code>gh repo create my-service --template peterjbardenhagen/repo-template.bardenhagen.xyz --private --clone</code></pre>
       </div>
     </div>
   </section>
 
-  <!-- Core Pillars -->
-  <section class="border-y border-white/10 bg-obsidian-900/40 py-14">
-    <div class="mx-auto grid max-w-6xl gap-6 px-4 sm:grid-cols-3 sm:px-6">
-      <div class="rounded-2xl border border-white/10 bg-obsidian-900/80 p-6">
-        <Cpu class="h-6 w-6 text-cyan-400" />
-        <h2 class="mt-4 text-base font-semibold text-white">AI Gateway Ready</h2>
-        <p class="mt-2 text-sm leading-relaxed text-slate-400">
-          Model-agnostic routing via the Vercel AI SDK with unified spend caps, timeouts, and observability redaction.
-        </p>
-      </div>
-
-      <div class="rounded-2xl border border-white/10 bg-obsidian-900/80 p-6">
-        <ShieldCheck class="h-6 w-6 text-emerald-400" />
-        <h2 class="mt-4 text-base font-semibold text-white">Security &amp; Portability</h2>
-        <p class="mt-2 text-sm leading-relaxed text-slate-400">
-          Vendor-specific deployment details stay behind clean adapters while secret scanning blocks leaked keys.
-        </p>
-      </div>
-
-      <div class="rounded-2xl border border-white/10 bg-obsidian-900/80 p-6">
-        <BookOpen class="h-6 w-6 text-cyan-400" />
-        <h2 class="mt-4 text-base font-semibold text-white">Copy-to-Agent Docs</h2>
-        <p class="mt-2 text-sm leading-relaxed text-slate-400">
-          Every architectural guide includes one-click Markdown copying so LLMs apply exact repo conventions.
-        </p>
-      </div>
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+    <h2 class="text-3xl font-extrabold tracking-tight">Start with the path that fits</h2>
+    <p class="mt-3 max-w-3xl text-ink-700">Use the template to start cleanly, or bring its practices into an existing repository in controlled, reviewable steps. It is a foundation — not a mandate to install every tool.</p>
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {paths.map((p) => (
+        <a href={p.href} class="card-lift rounded-2xl border border-line bg-white p-6">
+          <p.icon class="h-8 w-8 text-brand-500" />
+          <h3 class="mt-4 font-bold">{p.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-500">{p.text}</p>
+          <span class="mt-4 inline-block text-sm font-semibold text-brand-600">{p.cta} →</span>
+        </a>
+      ))}
     </div>
   </section>
 
-  <!-- Blueprints Grid -->
-  <section id="blueprints" class="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-24">
-    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-      <div>
-        <p class="font-mono text-xs uppercase tracking-widest text-cyan-400">Documentation &amp; Standards</p>
-        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Engineering Blueprints</h2>
-      </div>
-      <a
-        href="https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/tree/main/docs"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-sm font-medium text-cyan-300 hover:text-cyan-200"
-      >
-        Browse all docs on GitHub →
-      </a>
+  <section class="border-y border-line bg-cloud-50">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+      <h2 class="text-3xl font-extrabold tracking-tight">A lifecycle with clear accountability</h2>
+      <p class="mt-3 max-w-3xl text-ink-700">The same delivery discipline applies whether work is performed by a developer, a coding agent or a coordinated team of agents.</p>
+      <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {steps.map(([name, text], i) => (
+          <li class="rounded-2xl border border-line bg-white p-5">
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-50 font-bold text-brand-700">{i + 1}</span>
+            <strong class="mt-3 block">{name}</strong>
+            <span class="mt-1 block text-sm text-ink-500">{text}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-6 text-sm"><a class="font-semibold text-brand-600" href="/agentic/sdlc/">Read the full Agentic SDLC</a> · <a class="font-semibold text-brand-600" href="/agentic/e2e-sdlc/">See end-to-end delivery</a> · <a class="font-semibold text-brand-600" href="/agentic/ways-of-working/">Review ways of working</a></p>
     </div>
+  </section>
 
-    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {blueprints.map((item) => (
-        <a
-          href={item.href}
-          class="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-obsidian-900/80 transition hover:-translate-y-1 hover:border-cyan-400/40"
-        >
-          <div class="relative h-44 overflow-hidden">
-            <img
-              src={item.image}
-              alt={item.title}
-              class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-              loading="lazy"
-            />
-            <span class="absolute top-3 left-3 rounded-full border border-white/15 bg-obsidian-950/80 px-3 py-1 font-mono text-xs text-cyan-300 backdrop-blur-md">
-              {item.tag}
-            </span>
-          </div>
-
-          <div class="flex flex-1 flex-col justify-between p-6">
-            <div>
-              <h3 class="text-lg font-semibold text-white group-hover:text-cyan-300">{item.title}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-slate-400">{item.summary}</p>
-            </div>
-            <div class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-400">
-              <span>Read blueprint</span>
-              <ArrowRight class="h-3.5 w-3.5 transition group-hover:translate-x-1" />
-            </div>
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+    <h2 class="text-3xl font-extrabold tracking-tight">Reusable engineering foundations</h2>
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {foundations.map((f) => (
+        <a href={f.href} class="card-lift overflow-hidden rounded-2xl border border-line bg-white">
+          <img src={f.img} alt="" loading="lazy" class="h-36 w-full object-cover" />
+          <div class="p-6">
+            <f.icon class="h-7 w-7 text-brand-500" />
+            <h3 class="mt-3 font-bold">{f.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-500">{f.text}</p>
           </div>
         </a>
       ))}
+    </div>
+    <div class="mt-12 grid gap-5 md:grid-cols-3">
+      <div class="rounded-2xl bg-brand-50 p-6"><h3 class="font-bold">Canonical skills</h3><p class="mt-2 text-sm text-ink-700">One maintained library for Azure architecture, .NET, Python, coding, testing, GitHub, diagramming and UI/UX.</p><a class="mt-3 inline-block text-sm font-semibold text-brand-600" href="/agentic/skills-catalogue/">Browse the skill catalogue →</a></div>
+      <div class="rounded-2xl bg-brand-50 p-6"><h3 class="font-bold">Current technical documentation</h3><p class="mt-2 text-sm text-ink-700">Resolve and query version-matched Context7 documentation before implementation; keep repository policy in the canonical skills.</p><a class="mt-3 inline-block text-sm font-semibold text-brand-600" href="/agentic/context7/">Context7 engineering guide →</a></div>
+      <div class="rounded-2xl bg-brand-50 p-6"><h3 class="font-bold">Architecture and diagrams</h3><p class="mt-2 text-sm text-ink-700">Use Mermaid for rendered, version-controlled engineering flows; Excalidraw for editable conceptual diagrams; Figma for polished design-system work.</p><a class="mt-3 inline-block text-sm font-semibold text-brand-600" href="/agentic/diagramming-standard/">Diagramming standard →</a></div>
+    </div>
+    <div class="mt-12 rounded-2xl border border-line p-6 sm:p-8">
+      <h2 class="text-xl font-bold">Maintainer and contact</h2>
+      <p class="mt-2 text-ink-700"><strong>Peter Bardenhagen</strong> · Maintainer · Solution and AI architecture · Agentic engineering</p>
+      <p class="mt-3 text-sm"><a class="font-semibold text-brand-600" href="https://peter.bardenhagen.xyz/">Personal website</a> · <a class="font-semibold text-brand-600" href="https://au.linkedin.com/in/peterbardenhagen">LinkedIn</a> · <a class="font-semibold text-brand-600" href="https://github.com/peterjbardenhagen">GitHub</a> · <a class="font-semibold text-brand-600" href="mailto:peter@bardenhagen.xyz">peter@bardenhagen.xyz</a></p>
+      <p class="mt-3 text-sm text-ink-500">Report security issues privately — do not disclose vulnerabilities in a public issue. <a class="font-semibold text-brand-600" href="https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/SECURITY.md">Read the security policy</a>.</p>
     </div>
   </section>
 </BaseLayout>

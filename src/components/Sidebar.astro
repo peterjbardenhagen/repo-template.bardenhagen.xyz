@@ -1,0 +1,17 @@
+---
+import { navSections } from '../data/nav';
+const current = Astro.url.pathname;
+---
+<nav aria-label="Documentation" class="text-sm">
+  {navSections.map((section) => (
+    <div class="mb-6">
+      <p class="mb-2 text-xs font-bold tracking-wider text-ink-500 uppercase">{section.title}</p>
+      <ul class="space-y-0.5 border-l border-line">
+        {section.items.map((item) => (
+          <li><a href={item.href} aria-current={current === item.href ? 'page' : undefined}
+            class:list={['-ml-px block border-l-2 py-1.5 pr-2 pl-3', current === item.href ? 'border-brand-500 font-semibold text-brand-700' : 'border-transparent text-ink-700 hover:border-brand-100 hover:text-brand-600']}>{item.title}</a></li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</nav>
