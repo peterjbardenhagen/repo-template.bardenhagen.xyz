@@ -7,7 +7,7 @@ description: "Promote a reusable engineering improvement from a downstream proje
 
 Turn a fix that worked in one project into a rule every future project inherits.
 
-The template is `peterjbardenhagen/repo-template.bardenhagen.xyz`. Downstream
+The template is `peterjbardenhagen/agentic-baseline`. Downstream
 projects are generated from it and re-synced by `scripts/propagate-template.sh`.
 
 ## Promotion test

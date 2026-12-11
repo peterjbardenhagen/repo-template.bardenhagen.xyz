@@ -1,8 +1,8 @@
-site_name: Agentic Baseline - GitHub Repo Starter
+site_name: Agentic Baseline
 site_description: An agent-neutral GitHub starter for secure, human-governed Agentic SDLC delivery — architecture, engineering standards, automation and operations.
 site_author: Peter Bardenhagen
 site_url: https://repo-template.bardenhagen.xyz/
-repo_url: https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz
+repo_url: https://github.com/peterjbardenhagen/agentic-baseline
 repo_name: Source on GitHub
 edit_uri: edit/main/docs/
 docs_dir: docs

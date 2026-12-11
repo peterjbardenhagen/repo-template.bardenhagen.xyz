@@ -19,7 +19,7 @@ This document describes the complete software development lifecycle (SDLC) for p
 github.com/new -> "Use a template" -> repo-template.bardenhagen.xyz
 
 # Option B: Clone and rename
-git clone https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz.git my-new-project
+git clone https://github.com/peterjbardenhagen/agentic-baseline.git my-new-project
 cd my-new-project
 rm -rf .git && git init
 git add . && git commit -m "chore: bootstrap from repo-template"

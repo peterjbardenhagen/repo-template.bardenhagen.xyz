@@ -8,7 +8,7 @@ owner: repository-maintainers
 
 # Agent tooling and reusable skills
 
-This template is agent-framework agnostic. `AGENTS.md` is the shared operating contract; [`agents/skills/`](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/tree/main/agents/skills) is the single source of truth for first-party skills.
+This template is agent-framework agnostic. `AGENTS.md` is the shared operating contract; [`agents/skills/`](https://github.com/peterjbardenhagen/agentic-baseline/tree/main/agents/skills) is the single source of truth for first-party skills.
 
 ## Structured documentation metadata
 
@@ -46,7 +46,7 @@ An agent is *who* performs a role; a skill is *how* to perform a repeatable task
 
 ## Canonical skills
 
-Start at [the skills catalogue](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/tree/main/agents/skills). It includes Azure architecture, Azure SQL, .NET, Python, Supabase, GitHub Personal and Enterprise, coding/code review, testing, diagramming, UI/UX and engineering standards.
+Start at [the skills catalogue](https://github.com/peterjbardenhagen/agentic-baseline/tree/main/agents/skills). It includes Azure architecture, Azure SQL, .NET, Python, Supabase, GitHub Personal and Enterprise, coding/code review, testing, diagramming, UI/UX and engineering standards.
 
 Load skills progressively. For a typical implementation, use coding + one domain skill + testing. Add standards, diagramming or UI/UX only when relevant.
 

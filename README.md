@@ -1,4 +1,4 @@
-# Agentic Baseline - GitHub Repo Starter — AI Agentic SDLC
+# Agentic Baseline — AI Agentic SDLC
 
 **Version:** 3.1.0 · **Last updated:** 10 December 2026 · [Changelog](CHANGELOG.md)
 
@@ -651,7 +651,7 @@ Both are zero-config, privacy-friendly, and respect Do Not Track.
 # Use this template from GitHub
 # Option 1: "Use this template" button on GitHub UI
 # Option 2: Clone and reset
-git clone https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz.git my-new-project
+git clone https://github.com/peterjbardenhagen/agentic-baseline.git my-new-project
 cd my-new-project
 rm -rf .git && git init && git add -A && git commit -m "chore: initialise from repo-template"
 

@@ -4,7 +4,7 @@ import Navbar from '../components/Navbar.astro';
 import { FaGithub, FaLinkedin, FaGlobe, FaEnvelope } from 'react-icons/fa6';
 interface Props { title?: string; description?: string; type?: 'website'|'article'; noindex?: boolean; }
 const {
-  title = 'Agentic Baseline - GitHub Repo Starter — Ship with agents. Govern with confidence.',
+  title = 'Agentic Baseline — Ship with agents. Govern with confidence.',
   description = 'An agent-neutral GitHub starter for secure, human-governed Agentic SDLC delivery — architecture, engineering standards, automation and operations.',
   type = 'website',
   noindex = false,
@@ -15,7 +15,7 @@ const ogImage = `${site}/og-image.svg`;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: 'Agentic Baseline - GitHub Repo Starter', description: 'An agent-neutral GitHub starter for secure, human-governed Agentic SDLC delivery.', inLanguage: 'en-AU', publisher: { '@id': `${site}/#person` } },
+    { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: 'Agentic Baseline', description: 'An agent-neutral GitHub starter for secure, human-governed Agentic SDLC delivery.', inLanguage: 'en-AU', publisher: { '@id': `${site}/#person` } },
     { '@type': 'Person', '@id': `${site}/#person`, name: 'Peter Bardenhagen', url: 'https://peter.bardenhagen.xyz/', sameAs: ['https://github.com/peterjbardenhagen', 'https://au.linkedin.com/in/peterbardenhagen'] },
     { '@type': type === 'article' ? 'TechArticle' : 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: title, description, isPartOf: { '@id': `${site}/#website` }, author: { '@id': `${site}/#person` }, inLanguage: 'en-AU' },
   ],
@@ -37,18 +37,18 @@ const jsonLd = {
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content={type} />
-    <meta property="og:site_name" content="Agentic Baseline - GitHub Repo Starter" />
+    <meta property="og:site_name" content="Agentic Baseline" />
     <meta property="og:locale" content="en_AU" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content="Agentic Baseline - GitHub Repo Starter — Ship with agents. Govern with confidence." />
+    <meta property="og:image:alt" content="Agentic Baseline — Ship with agents. Govern with confidence." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content="Agentic Baseline - GitHub Repo Starter — Ship with agents. Govern with confidence." />
+    <meta name="twitter:image:alt" content="Agentic Baseline — Ship with agents. Govern with confidence." />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -62,7 +62,7 @@ const jsonLd = {
     <footer class="border-t border-line bg-cloud-50">
       <div class="mx-auto grid max-w-7xl gap-8 px-4 py-10 text-sm text-ink-500 sm:px-6 md:grid-cols-3">
         <div>
-          <p class="font-semibold text-ink-900">Agentic Baseline - GitHub Repo Starter</p>
+          <p class="font-semibold text-ink-900">Agentic Baseline</p>
           <p class="mt-1">An agent-neutral GitHub starter for secure, human-governed Agentic SDLC delivery.</p>
           <p class="mt-3 text-xs">Abstract photography via <a class="underline hover:text-brand-600" href="https://unsplash.com">Unsplash</a>. Icons via React Icons.</p>
         </div>
@@ -74,7 +74,7 @@ const jsonLd = {
         </nav>
         <div class="flex flex-col gap-2">
           <a class="inline-flex items-center gap-2 font-medium text-brand-600" href="https://peter.bardenhagen.xyz"><FaGlobe aria-hidden /> peter.bardenhagen.xyz →</a>
-          <a class="inline-flex items-center gap-2 hover:text-brand-600" href="https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz"><FaGithub aria-hidden /> Source on GitHub</a>
+          <a class="inline-flex items-center gap-2 hover:text-brand-600" href="https://github.com/peterjbardenhagen/agentic-baseline"><FaGithub aria-hidden /> Source on GitHub</a>
           <a class="inline-flex items-center gap-2 hover:text-brand-600" href="https://au.linkedin.com/in/peterbardenhagen"><FaLinkedin aria-hidden /> Peter Bardenhagen on LinkedIn</a>
           <a class="inline-flex items-center gap-2 hover:text-brand-600" href="mailto:peter@bardenhagen.xyz"><FaEnvelope aria-hidden /> peter@bardenhagen.xyz</a>
         </div>

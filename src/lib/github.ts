@@ -1,7 +1,7 @@
-/** Build-time GitHub integration for peterjbardenhagen/repo-template.bardenhagen.xyz.
+/** Build-time GitHub integration for peterjbardenhagen/agentic-baseline.
  * Every call is time-boxed and fail-soft: if the API is unreachable or rate-limited
  * during a build, pages render with sensible fallback copy instead of failing. */
-export const REPO = 'peterjbardenhagen/repo-template.bardenhagen.xyz';
+export const REPO = 'peterjbardenhagen/agentic-baseline';
 export const REPO_URL = `https://github.com/${REPO}`;
 
 export interface RepoInfo {

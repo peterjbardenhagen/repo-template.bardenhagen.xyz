@@ -37,7 +37,7 @@ const navTitle = navSection?.items.find((i) => i.path === `${entry.id}.md`)?.tit
 const title = entry.data.title ?? navTitle ?? entry.id;
 const description = entry.data.description ?? `${title} — guidance from the Agentic Baseline engineering documentation.`;
 const sourcePath = `docs/${entry.id}.md`;
-const githubUrl = `https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/${sourcePath}`;
+const githubUrl = `https://github.com/peterjbardenhagen/agentic-baseline/blob/main/${sourcePath}`;
 const toc = headings.filter((h) => h.depth === 2);
 
 /** Match each TOC heading to a section icon; chevron fallback for anything unmatched. */

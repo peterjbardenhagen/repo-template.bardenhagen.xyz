@@ -2,7 +2,7 @@
 
 This guide is the operational checklist for configuring this template and repositories created from it. It separates repository files (which can be version-controlled) from GitHub account settings (which must be configured in GitHub's UI or through an appropriately authorised API).
 
-> **Current source-repository snapshot:** GitHub's repository metadata reports that Pages and Discussions are enabled for `peterjbardenhagen/repo-template.bardenhagen.xyz`. That confirms the feature flags, but does not confirm the Pages publishing source, a successful deployment, or the Discussion categories. Verify those in the repository UI before relying on them.
+> **Current source-repository snapshot:** GitHub's repository metadata reports that Pages and Discussions are enabled for `peterjbardenhagen/agentic-baseline`. That confirms the feature flags, but does not confirm the Pages publishing source, a successful deployment, or the Discussion categories. Verify those in the repository UI before relying on them.
 
 ## 1. GitHub Pages documentation site
 
@@ -29,7 +29,7 @@ GitHub Pages sites are public on the internet. Never publish secrets, private pr
 
 ## 2. GitHub Discussions
 
-The source repository's metadata reports Discussions enabled. Open [the Discussions board](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/discussions) to verify the tab is visible and configure the welcome post and categories.
+The source repository's metadata reports Discussions enabled. Open [the Discussions board](https://github.com/peterjbardenhagen/agentic-baseline/discussions) to verify the tab is visible and configure the welcome post and categories.
 
 ### Suggested categories
 
@@ -48,7 +48,7 @@ Keep the boundary clear:
 - **Issue:** track a specific bug, task, or accepted piece of work.
 - **Pull Request:** propose and review a concrete change to the repository.
 
-Pin a welcome announcement linking to the README, contribution guide, security policy, and documentation. Explain that security vulnerabilities must be reported using the private process in [SECURITY.md](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/SECURITY.md), not posted publicly.
+Pin a welcome announcement linking to the README, contribution guide, security policy, and documentation. Explain that security vulnerabilities must be reported using the private process in [SECURITY.md](https://github.com/peterjbardenhagen/agentic-baseline/blob/main/SECURITY.md), not posted publicly.
 
 ### Welcome post starter
 

@@ -6,7 +6,7 @@ This template provides a complete, production-ready framework for building moder
 
 ### 1. Clone This Template
 ```bash
-git clone https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz.git your-project
+git clone https://github.com/peterjbardenhagen/agentic-baseline.git your-project
 cd your-project
 npm install
 ```
