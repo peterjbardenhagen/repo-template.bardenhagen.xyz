@@ -231,7 +231,7 @@ This template is versioned. See `CHANGELOG.md` for the current version and relea
 
 ## Available Skills
 
-The canonical skill set (32 skills) lives in `/agents/skills/` — the single canonical location. `.agents/skills/` remains as the legacy mirror pending a deletion pass; do not add new skills there. Add skills with `npx skills add <owner/repo@skill>`, and use one whenever it fits the task.
+The canonical skill set (33 skills) lives in `/agents/skills/` — the single canonical location. `.agents/skills/` remains as the legacy mirror pending a deletion pass; do not add new skills there. Add skills with `npx skills add <owner/repo@skill>`, and use one whenever it fits the task.
 
 | Area | Skills |
 |---|---|
