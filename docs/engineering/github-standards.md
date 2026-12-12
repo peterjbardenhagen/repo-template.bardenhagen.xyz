@@ -22,7 +22,7 @@ X. Without one, the link unfurls as the owner's avatar plus a wall of text.
 differently — some to 2:1, some nearer square. Anything within 40pt of an edge
 can be cut off, so keep every word and logo inside the guide.
 
-Start from [`templates/social-preview.svg`](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/templates/social-preview.svg),
+Start from [`templates/social-preview.svg`](https://github.com/peterjbardenhagen/agentic-baseline/blob/main/templates/social-preview.svg),
 which ships with the safe-area guide drawn on. Edit the title, subtitle, and
 accent, delete the `safe-area-guide` group, then export at exactly 1280×640:
 

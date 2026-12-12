@@ -33,7 +33,7 @@ echo "PASSED: HTTP 200"
 
 # 2. Content sanity check (look for a known string in the response)
 CONTENT=$(curl -s "$DEPLOY_URL")
-if echo "$CONTENT" | grep -qi "repo-template"; then
+if echo "$CONTENT" | grep -qi "Agentic Baseline"; then
     echo "PASSED: Expected content found"
 else
     echo "WARNING: Expected content not found in response body"

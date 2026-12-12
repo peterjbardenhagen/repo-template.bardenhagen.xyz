@@ -138,4 +138,4 @@ This template is maintained by **Peter Bardenhagen**.
 
 ## Questions?
 
-For project questions and feature requests, [open a GitHub discussion](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/discussions) or [create an issue](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/issues/new). For security vulnerabilities, follow [SECURITY.md](SECURITY.md) and do not post details publicly.
+For project questions and feature requests, [open a GitHub discussion](https://github.com/peterjbardenhagen/agentic-baseline/discussions) or [create an issue](https://github.com/peterjbardenhagen/agentic-baseline/issues/new). For security vulnerabilities, follow [SECURITY.md](SECURITY.md) and do not post details publicly.

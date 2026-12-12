@@ -15,7 +15,7 @@ This guide explains how to adopt [repo-template.bardenhagen.xyz](https://repo-te
 ## A. Create a repository from the template
 
 1. Sign in to GitHub with the account or organisation that should own the new repository.
-2. Open [peterjbardenhagen/repo-template.bardenhagen.xyz](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz).
+2. Open [peterjbardenhagen/agentic-baseline](https://github.com/peterjbardenhagen/agentic-baseline).
 3. Select **Use this template → Create a new repository**.
 4. Choose the owner, repository name, visibility, and any other requested settings. Use a descriptive, kebab-case name unless the project has an established convention.
 5. Create the repository. If GitHub offers the option to include all branches, use the default branch unless you have a specific reason to copy template history.
@@ -65,7 +65,7 @@ Do **not** replace the repository with the template or copy every file over the 
 ```text
 You are the senior engineer responsible for safely adopting the engineering and agentic AI ways of working from:
 https://repo-template.bardenhagen.xyz
-Source repository: https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz
+Source repository: https://github.com/peterjbardenhagen/agentic-baseline
 
 TARGET: the current repository open in this workspace.
 

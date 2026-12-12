@@ -161,7 +161,7 @@ Use the published documentation site for navigable HTML pages: [Open the documen
 
     Do not disclose vulnerabilities in a public issue. Use GitHub private vulnerability reporting or contact the maintainer directly.
 
-    [Read the security policy](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/SECURITY.md)
+    [Read the security policy](https://github.com/peterjbardenhagen/agentic-baseline/blob/main/SECURITY.md)
 
 </div>
 
@@ -178,6 +178,6 @@ Maintainer · Solution and AI architecture · Agentic engineering
 
 </div>
 
-For questions about the template, open a [GitHub discussion](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/discussions) or email the maintainer.
+For questions about the template, open a [GitHub discussion](https://github.com/peterjbardenhagen/agentic-baseline/discussions) or email the maintainer.
 
 </div>

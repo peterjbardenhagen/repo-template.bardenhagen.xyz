@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This project is the **Agentic Baseline - GitHub Repo Starter** (`repo-template.bardenhagen.xyz`). See `AGENTS.md` for master agent instructions, `docs/project/context.md` for a quick project summary, and the README for detailed conventions and the agentic SDLC protocol.
+This project is the **Agentic Baseline** (`repo-template.bardenhagen.xyz`). See `AGENTS.md` for master agent instructions, `docs/project/context.md` for a quick project summary, and the README for detailed conventions and the agentic SDLC protocol.
 
 ## Tech Stack
 

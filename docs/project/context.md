@@ -4,15 +4,15 @@
 
 ## What This Project Is
 
-This is the **Agentic Baseline - GitHub Repo Starter** (`repo-template.bardenhagen.xyz`) — a comprehensive starter template for AI-powered software development. It codifies naming conventions, git workflows, and the full Agentic AI SDLC lifecycle.
+This is the **Agentic Baseline** (`repo-template.bardenhagen.xyz`) — a comprehensive starter template for AI-powered software development. It codifies naming conventions, git workflows, and the full Agentic AI SDLC lifecycle.
 
 ## Key Facts
 
 - **Default branch:** `main`
-- **Template repo:** `peterjbardenhagen/repo-template.bardenhagen.xyz`
+- **Template repo:** `peterjbardenhagen/agentic-baseline`
 - **License:** MIT
 - **Version:** 3.1.0 (current)
-- **Source:** https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz
+- **Source:** https://github.com/peterjbardenhagen/agentic-baseline
 
 ## Conventions at a Glance
 

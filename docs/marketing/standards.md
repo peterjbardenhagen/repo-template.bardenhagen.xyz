@@ -71,8 +71,8 @@ See the [technical SEO standard](../quality/seo.md) for the documentation site's
 
 ## Related standards
 
-- [UI/UX engineering skill](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/agents/skills/ui-ux/SKILL.md)
-- [Engineering standards skill](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/agents/skills/standards/SKILL.md)
+- [UI/UX engineering skill](https://github.com/peterjbardenhagen/agentic-baseline/blob/main/agents/skills/ui-ux/SKILL.md)
+- [Engineering standards skill](https://github.com/peterjbardenhagen/agentic-baseline/blob/main/agents/skills/standards/SKILL.md)
 - [Accessibility standard](../quality/accessibility.md)
 - [Technical SEO standard](../quality/seo.md)
 - [Documentation website standard](../quality/documentation-site-standard.md)

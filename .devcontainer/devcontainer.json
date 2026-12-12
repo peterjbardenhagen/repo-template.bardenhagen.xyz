@@ -1,5 +1,5 @@
 {
-  "name": "repo-template",
+  "name": "agentic-baseline",
   "image": "mcr.microsoft.com/devcontainers/base:node:25",
   "features": {
     "ghcr.io/devcontainers/features/github-cli:1": {},

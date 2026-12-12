@@ -10,7 +10,7 @@ Use this repository as a starting point for a new project, then give your prefer
 
 ```bash
 gh auth login
-gh repo create YOUR-OWNER/YOUR-REPO --public --clone --template peterjbardenhagen/repo-template.bardenhagen.xyz
+gh repo create YOUR-OWNER/YOUR-REPO --public --clone --template peterjbardenhagen/agentic-baseline
 cd YOUR-REPO
 ```
 

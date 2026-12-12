@@ -32,7 +32,7 @@ cd <your-repo>
 ### Option 2: Clone and Reset
 
 ```bash
-git clone https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz.git my-new-project
+git clone https://github.com/peterjbardenhagen/agentic-baseline.git my-new-project
 cd my-new-project
 rm -rf .git && git init && git add -A && git commit -m "chore: initialise from repo-template"
 ```
@@ -158,7 +158,7 @@ This guide provides the standards and best practices for building marketing webs
 
 #### 1. Clone Template
 ```bash
-git clone https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz.git
+git clone https://github.com/peterjbardenhagen/agentic-baseline.git
 cd project-name
 npm install
 ```
@@ -704,12 +704,12 @@ The direction that decays if it is not deliberate.
 When a fix lands in a project and the cause would recur elsewhere, invoke the
 skill: it attaches the template repo, generalises the fix, places it, adds an
 enforcement check, and opens a draft PR. See
-[`.claude/skills/template-uplift/SKILL.md`](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/.claude/skills/template-uplift/SKILL.md).
+[`.claude/skills/template-uplift/SKILL.md`](https://github.com/peterjbardenhagen/agentic-baseline/blob/main/.claude/skills/template-uplift/SKILL.md).
 
 #### Route B — the uplift issue form (asynchronous)
 
 When you notice it but cannot act now, open a
-[template uplift issue](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/issues/new?template=template_uplift.yml). It
+[template uplift issue](https://github.com/peterjbardenhagen/agentic-baseline/issues/new?template=template_uplift.yml). It
 requires the failure mode, the generalised rule, a destination, and an
 enforcement check — the same discipline the skill applies, captured while it is
 fresh.

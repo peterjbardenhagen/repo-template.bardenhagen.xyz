@@ -4,7 +4,7 @@ MCP connects an agent to tools and context. Skills provide repeatable procedures
 
 ## Canonical skills
 
-All first-party skills are maintained in [`agents/skills/`](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/tree/main/agents/skills). This is the single source of truth across Codex, Claude Code, Copilot, OpenCode, Cursor and other compatible agents.
+All first-party skills are maintained in [`agents/skills/`](https://github.com/peterjbardenhagen/agentic-baseline/tree/main/agents/skills). This is the single source of truth across Codex, Claude Code, Copilot, OpenCode, Cursor and other compatible agents.
 
 The catalogue includes:
 - Azure architecture and Azure SQL
@@ -43,5 +43,5 @@ The repository may include optional MCP client configuration. Never commit API k
 
 - [Model Context Protocol](https://modelcontextprotocol.io/)
 - [Context7](https://context7.com/)
-- [Canonical skill library](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/tree/main/agents/skills)
+- [Canonical skill library](https://github.com/peterjbardenhagen/agentic-baseline/tree/main/agents/skills)
 - [Diagramming standard](../agentic/diagramming-standard.md)

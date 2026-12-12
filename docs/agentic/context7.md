@@ -51,6 +51,6 @@ Context7 is not a skill registry, a policy engine, or a source of truth for repo
 
 ## Further reading
 
-- [Canonical Context7 skill](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/agents/skills/context7/SKILL.md)
+- [Canonical Context7 skill](https://github.com/peterjbardenhagen/agentic-baseline/blob/main/agents/skills/context7/SKILL.md)
 - [Canonical skill catalogue](skills-catalogue.md)
 - [Diagramming standard](diagramming-standard.md)

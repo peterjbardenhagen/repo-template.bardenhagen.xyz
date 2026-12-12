@@ -3,7 +3,7 @@
 ## [Unreleased]
 
 ### Changed
-- Rename the site to **Agentic Baseline - GitHub Repo Starter** (title, metadata, OG/JSON-LD, navigation, footer, manifest and OG image). The site URL stays `repo-template.bardenhagen.xyz` and the GitHub repository name is unchanged, so the `gh repo create --template` quickstart still works.
+- Rename the project to **Agentic Baseline** across the site (title, metadata, OG/JSON-LD, navigation, footer, manifest and OG image), the README, docs and skills. The GitHub repository moves from `repo-template.bardenhagen.xyz` to `peterjbardenhagen/agentic-baseline` (GitHub redirects the old URL). The site URL `repo-template.bardenhagen.xyz` is unchanged, and the `gh repo create --template` quickstart now uses `peterjbardenhagen/agentic-baseline`.
 - Add a shared `DocHero` abstract-image header (deterministic per-page image, breadcrumb, title and description) to every documentation page and the docs index; the duplicate H1 rendered from the markdown body is hidden.
 - Make the "On this page" TOC unmistakably clickable — brand-coloured underlined links with a matching section icon, chevron, hover background and focus state — and turn "All docs" into a visible bordered pill button.
 

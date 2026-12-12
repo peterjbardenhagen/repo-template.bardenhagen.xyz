@@ -30,7 +30,7 @@ Use the diagram type that best communicates the decision. The repository include
 
 ## Example: agentic engineering control plane
 
-The Mermaid source is maintained in [the skill examples](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/agents/skills/diagramming/examples/agentic-control-plane.mmd). The docs renderer turns it into SVG in the page.
+The Mermaid source is maintained in [the skill examples](https://github.com/peterjbardenhagen/agentic-baseline/blob/main/agents/skills/diagramming/examples/agentic-control-plane.mmd). The docs renderer turns it into SVG in the page.
 
 ```mermaid
 flowchart TB
@@ -46,7 +46,7 @@ flowchart TB
     O --> C
 ```
 
-The editable Excalidraw scene is [available here](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/blob/main/agents/skills/diagramming/examples/agentic-control-plane.excalidraw). Open it in Excalidraw to continue editing. Export an SVG from the source after review; do not edit the export independently.
+The editable Excalidraw scene is [available here](https://github.com/peterjbardenhagen/agentic-baseline/blob/main/agents/skills/diagramming/examples/agentic-control-plane.excalidraw). Open it in Excalidraw to continue editing. Export an SVG from the source after review; do not edit the export independently.
 
 ## Figma workflow
 

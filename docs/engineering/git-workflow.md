@@ -106,7 +106,7 @@ bare `--force` silently destroys those commits. There is no case for bare
 
 Configure via **repository rulesets**, not classic branch protection. Rulesets
 apply to admins by default and support per-actor bypass, which classic rules do
-not. Rules-as-code lives in [`.github/rulesets/`](https://github.com/peterjbardenhagen/repo-template.bardenhagen.xyz/tree/main/.github/rulesets/).
+not. Rules-as-code lives in [`.github/rulesets/`](https://github.com/peterjbardenhagen/agentic-baseline/tree/main/.github/rulesets/).
 
 Minimum for `main`:
 
